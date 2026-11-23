@@ -333,6 +333,268 @@
     .slider-wrap { margin: 12px 0; }
     input[type="range"] { width: 100%; }
 
+    /* 買い物・おねだりリスト（モノトーン＆ミニマルスタイル） */
+    .shop-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    .shop-tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 4px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .shop-tab-btn.active {
+      background: #ffffff;
+      color: #171717;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+    }
+    .shop-count-pill {
+      font-size: 10px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      color: #334155;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .shop-tab-btn.active .shop-count-pill {
+      background: #171717;
+      color: #ffffff;
+    }
+    .shop-form-card {
+      background: #ffffff;
+      border: 1px solid #e5e5e5;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .shop-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .shop-title-inp {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      color: #171717;
+      outline: none;
+    }
+    .shop-title-inp::placeholder { color: #a3a3a3; }
+    .shop-add-btn {
+      background: #171717;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .shop-add-btn:active { opacity: 0.8; }
+    .shop-detail-toggle {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #f5f5f5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .shop-detail-btn {
+      border: none;
+      background: transparent;
+      font-size: 11px;
+      color: #737373;
+      cursor: pointer;
+      padding: 2px 0;
+    }
+    .shop-detail-fields {
+      display: none;
+      margin-top: 10px;
+      padding-top: 4px;
+      space-y: 8px;
+    }
+    .shop-detail-fields.open { display: block; }
+    .shop-sub-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .shop-sub-inp {
+      width: 100%;
+      background: #fafafa;
+      border: 1px solid #e5e5e5;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      color: #171717;
+      outline: none;
+    }
+    .shop-sub-inp:focus { border-color: #737373; }
+    .shop-priority-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fafafa;
+      border: 1px solid #e5e5e5;
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: #525252;
+    }
+    .shop-star-btn {
+      border: none;
+      background: transparent;
+      font-size: 16px;
+      cursor: pointer;
+      color: #d4d4d4;
+      padding: 0 2px;
+    }
+    .shop-star-btn.active { color: #171717; }
+
+    .shop-list-header {
+      font-size: 11px;
+      font-weight: 700;
+      color: #737373;
+      margin-bottom: 8px;
+      padding: 0 2px;
+    }
+    .shop-item-card {
+      background: #ffffff;
+      border: 1px solid #e5e5e5;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .shop-check-btn {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid #a3a3a3;
+      background: transparent;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: transparent;
+    }
+    .shop-check-btn:hover { border-color: #171717; }
+    .shop-item-body { flex: 1; min-width: 0; }
+    .shop-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .shop-item-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #171717;
+      word-break: break-word;
+    }
+    .shop-item-actions {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .shop-mini-icon {
+      border: none;
+      background: transparent;
+      color: #a3a3a3;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    .shop-mini-icon:hover { color: #171717; }
+    .shop-item-memo {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #525252;
+      background: #f5f5f5;
+      padding: 6px 10px;
+      border-radius: 8px;
+      line-height: 1.4;
+    }
+    .shop-item-meta {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+    }
+    .shop-meta-user { color: #737373; }
+    .shop-meta-tag {
+      background: #f5f5f5;
+      color: #262626;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .shop-meta-link {
+      color: #262626;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      font-weight: 600;
+    }
+    .shop-completed-toggle {
+      border: none;
+      background: transparent;
+      font-size: 11px;
+      font-weight: 700;
+      color: #737373;
+      cursor: pointer;
+      margin-top: 12px;
+      padding: 4px 2px;
+    }
+    .shop-completed-card {
+      background: #f5f5f5;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .shop-completed-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #262626;
+      color: #ffffff;
+      border: none;
+      font-size: 10px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* 5タブナビゲーション */
     nav.bottom-nav {
       position: fixed;
       bottom: 0;
@@ -343,8 +605,8 @@
       background: #ffffff;
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 8px 4px calc(10px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(5, 1fr);
+      padding: 8px 2px calc(10px + env(safe-area-inset-bottom));
       z-index: 50;
       box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.05);
     }
@@ -356,12 +618,12 @@
       align-items: center;
       justify-content: center;
       gap: 2px;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
       color: var(--sub);
       cursor: pointer;
     }
-    .nav-btn .n-ico { font-size: 20px; line-height: 1.1; }
+    .nav-btn .n-ico { font-size: 19px; line-height: 1.1; }
     .nav-btn.active { color: var(--shun); }
 
     .modal-backdrop {
@@ -537,7 +799,7 @@
       </div>
     </header>
 
-    <div class="month-bar">
+    <div class="month-bar" id="monthBar">
       <button id="prevMonthBtn" class="month-nav-btn">◀</button>
       <div class="month-label">
         <span id="currentMonthLabel">2026年11月</span>
@@ -633,6 +895,58 @@
         </div>
       </section>
 
+      <!-- 新規追加：買い物・おねだりリストビュー -->
+      <section id="view-shopping" class="view">
+        <div class="shop-tabs">
+          <button class="shop-tab-btn active" data-shopcat="daily">
+            <span>日用品・食材</span>
+            <span class="shop-count-pill" id="shopCount-daily">0</span>
+          </button>
+          <button class="shop-tab-btn" data-shopcat="appliance">
+            <span>家電・家具</span>
+            <span class="shop-count-pill" id="shopCount-appliance">0</span>
+          </button>
+          <button class="shop-tab-btn" data-shopcat="wish">
+            <span>おねだり</span>
+            <span class="shop-count-pill" id="shopCount-wish">0</span>
+          </button>
+        </div>
+
+        <form id="shopAddForm" class="shop-form-card">
+          <div class="shop-input-row">
+            <input type="text" id="shopTitleInp" class="shop-title-inp" placeholder="日用品・食材を追加..." required />
+            <button type="submit" class="shop-add-btn">＋ 追加</button>
+          </div>
+          <div class="shop-detail-toggle">
+            <button type="button" id="shopToggleDetailBtn" class="shop-detail-btn">▼ 詳細を追加（金額・URL・メモ）</button>
+            <span id="shopWhoHint" style="font-size:10px; color:#a3a3a3;">登録者：しゅん</span>
+          </div>
+          <div id="shopDetailFields" class="shop-detail-fields">
+            <div class="shop-sub-grid">
+              <input type="number" id="shopPriceInp" class="shop-sub-inp" placeholder="目安金額（円）" />
+              <input type="url" id="shopUrlInp" class="shop-sub-inp" placeholder="参考URL" />
+            </div>
+            <input type="text" id="shopMemoInp" class="shop-sub-inp" placeholder="一言メモ（欲しい理由・サイズ・銘柄など）" />
+            <div id="shopPriorityBox" class="shop-priority-row" style="display:none;">
+              <span>本気度</span>
+              <div id="shopStarGroup">
+                <button type="button" class="shop-star-btn active" data-star="1">★</button>
+                <button type="button" class="shop-star-btn active" data-star="2">★</button>
+                <button type="button" class="shop-star-btn" data-star="3">★</button>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <div class="shop-list-header" id="shopActiveHeader">リスト一覧（0件）</div>
+        <div id="shopActiveList"></div>
+
+        <div id="shopCompletedSection" style="display:none;">
+          <button type="button" id="shopToggleCompletedBtn" class="shop-completed-toggle">▶ 購入済み（0件）</button>
+          <div id="shopCompletedList" style="display:none;"></div>
+        </div>
+      </section>
+
       <section id="view-settle" class="view">
         <div class="settle-box">
           <div class="settle-arrow" id="settleDirectionText">差額なし（精算不要）</div>
@@ -662,10 +976,12 @@
       <button class="nav-btn active" data-tab="home"><span class="n-ico">📊</span>ホーム</button>
       <button class="nav-btn" data-tab="input"><span class="n-ico">⚡</span>3秒入力</button>
       <button class="nav-btn" data-tab="mf"><span class="n-ico">📥</span>MF取込</button>
+      <button class="nav-btn" data-tab="shopping"><span class="n-ico">🛍️</span>買い物</button>
       <button class="nav-btn" data-tab="settle"><span class="n-ico">🤝</span>精算</button>
     </nav>
   </div>
 
+  <!-- 家計簿編集モーダル -->
   <div id="editModal" class="modal-backdrop">
     <div class="modal-card">
       <div class="modal-title">✏️ 履歴の編集・削除</div>
@@ -686,6 +1002,40 @@
         <button id="saveEditTxBtn" class="primary-btn" style="padding:12px;">保存する</button>
       </div>
       <button id="closeEditModalBtn" class="cancel-btn" style="width:100%; margin-top:8px;">キャンセル</button>
+    </div>
+  </div>
+
+  <!-- 買い物アイテム編集モーダル -->
+  <div id="shopEditModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-title">アイテムの編集</div>
+      <input type="hidden" id="editShopId" />
+      <label class="field-lbl">商品名（必須）</label>
+      <input type="text" id="editShopTitle" class="field-inp" />
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div>
+          <label class="field-lbl">目安金額（円）</label>
+          <input type="number" id="editShopPrice" class="field-inp" />
+        </div>
+        <div>
+          <label class="field-lbl">参考URL</label>
+          <input type="url" id="editShopUrl" class="field-inp" />
+        </div>
+      </div>
+      <label class="field-lbl">一言メモ</label>
+      <input type="text" id="editShopMemo" class="field-inp" />
+      <div id="editShopPriorityWrap" style="display:none;">
+        <label class="field-lbl">本気度（1〜3）</label>
+        <select id="editShopPriority" class="field-inp">
+          <option value="1">★（気になる）</option>
+          <option value="2">★★（欲しい）</option>
+          <option value="3">★★★（絶対欲しい！）</option>
+        </select>
+      </div>
+      <div class="modal-btns">
+        <button id="closeShopEditBtn" class="cancel-btn">キャンセル</button>
+        <button id="saveShopEditBtn" class="primary-btn" style="background:#171717; padding:12px;">保存する</button>
+      </div>
     </div>
   </div>
 
@@ -733,6 +1083,12 @@
       { id: "その他", icon: "📦" }
     ];
 
+    const SHOP_CAT_LABELS = {
+      daily: "日用品・食材",
+      appliance: "家電・家具",
+      wish: "おねだり"
+    };
+
     let state = {
       role: "shun",
       currentMonth: "2026-11",
@@ -741,6 +1097,11 @@
       selectedCat: "スーパー",
       expenses: [],
       monthMeta: {},
+      shoppingItems: [],
+      shopTab: "daily",
+      shopDetailOpen: false,
+      shopPriority: 2,
+      shopShowCompleted: false,
       pinInput: ""
     };
 
@@ -751,6 +1112,15 @@
       el.textContent = msg;
       el.classList.add("show");
       setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     function getCatIcon(catName) {
@@ -769,7 +1139,8 @@
       localStorage.setItem("futari_kakeibo_v4", JSON.stringify({
         expenses: state.expenses,
         monthMeta: state.monthMeta,
-        shunRatio: state.shunRatio
+        shunRatio: state.shunRatio,
+        shoppingItems: state.shoppingItems
       }));
     }
 
@@ -782,6 +1153,7 @@
           state.expenses = parsed.expenses || [];
           state.monthMeta = parsed.monthMeta || {};
           state.shunRatio = parsed.shunRatio ?? 50;
+          state.shoppingItems = parsed.shoppingItems || [];
         } catch (e) {}
       }
       ensureMonthMeta(state.currentMonth);
@@ -793,25 +1165,27 @@
         return;
       }
       try {
-        const [expRes, metaRes] = await Promise.all([
+        const [expRes, metaRes, shopRes] = await Promise.all([
           sbClient.from("kakeibo_expenses").select("*"),
-          sbClient.from("kakeibo_months").select("*")
+          sbClient.from("kakeibo_months").select("*"),
+          sbClient.from("shopping_items").select("*").order("created_at", { ascending: false })
         ]);
 
-        if (expRes.error) {
-          if (notify) showToast(`⚠️ 同期エラー: ${expRes.error.message}`);
-          return;
-        }
-        if (metaRes.error) {
-          if (notify) showToast(`⚠️ 同期エラー: ${metaRes.error.message}`);
+        if (expRes.error || metaRes.error) {
+          if (notify) showToast(`⚠️ 同期エラーが発生しました`);
           return;
         }
 
         state.expenses = expRes.data || [];
         (metaRes.data || []).forEach(row => { state.monthMeta[row.month] = row; });
+        if (!shopRes.error && shopRes.data) {
+          state.shoppingItems = shopRes.data;
+        }
+
         saveLocal();
         renderAll();
-        if (notify) showToast(`☁️ 最新データに更新しました（${state.expenses.length}件）`);
+        renderShoppingList();
+        if (notify) showToast(`☁️ 最新データに更新しました`);
       } catch (err) {
         if (notify) showToast("⚠️ 通信エラーが発生しました");
       }
@@ -831,6 +1205,9 @@
           .on("postgres_changes", { event: "*", schema: "public", table: "kakeibo_months" }, async () => {
             await fetchLatestFromCloud(false);
           })
+          .on("postgres_changes", { event: "*", schema: "public", table: "shopping_items" }, async () => {
+            await fetchLatestFromCloud(false);
+          })
           .subscribe();
       } catch (err) {
         console.error(err);
@@ -841,9 +1218,7 @@
       saveLocal();
       if (sbClient) {
         const { error } = await sbClient.from("kakeibo_expenses").upsert(item);
-        if (error) {
-          showToast(`⚠️ クラウド保存失敗: ${error.message}`);
-        }
+        if (error) showToast(`⚠️ クラウド保存失敗: ${error.message}`);
       }
     }
 
@@ -851,9 +1226,7 @@
       saveLocal();
       if (sbClient) {
         const { error } = await sbClient.from("kakeibo_expenses").delete().eq("id", id);
-        if (error) {
-          showToast(`⚠️ 削除同期失敗: ${error.message}`);
-        }
+        if (error) showToast(`⚠️ 削除同期失敗: ${error.message}`);
       }
     }
 
@@ -861,9 +1234,7 @@
       saveLocal();
       if (sbClient) {
         const { error } = await sbClient.from("kakeibo_months").upsert(meta);
-        if (error) {
-          showToast(`⚠️ クラウド保存失敗: ${error.message}`);
-        }
+        if (error) showToast(`⚠️ クラウド保存失敗: ${error.message}`);
       }
     }
 
@@ -877,6 +1248,7 @@
       document.getElementById("roleShunBtn").className = state.role === "shun" ? "active-shun" : "";
       document.getElementById("roleYuBtn").className = state.role === "yu" ? "active-yu" : "";
       document.getElementById("inputWhoLabel").textContent = state.role === "shun" ? "👨 しゅん の支払いとして登録" : "👩 ゆう の支払いとして登録";
+      document.getElementById("shopWhoHint").textContent = `登録者：${state.role === "shun" ? "しゅん" : "ゆう"}`;
       const subBtn = document.getElementById("submitExpenseBtn");
       subBtn.className = state.role === "yu" ? "primary-btn yu-mode" : "primary-btn";
 
@@ -943,7 +1315,7 @@
             <div class="tx-left">
               <div class="tx-ico">${getCatIcon(tx.category)}</div>
               <div class="tx-info">
-                <div class="tx-title">${tx.title || tx.category}</div>
+                <div class="tx-title">${escapeHtml(tx.title || tx.category)}</div>
                 <div class="tx-meta">${tx.date.slice(5)} ${payerBadge} ${mfBadge}</div>
               </div>
             </div>
@@ -980,12 +1352,104 @@
       settleBtn.className = meta.settled ? "primary-btn" : "primary-btn ok-mode";
     }
 
+    // 買い物リストの描画
+    function renderShoppingList() {
+      ["daily", "appliance", "wish"].forEach(cat => {
+        const cnt = state.shoppingItems.filter(i => i.category === cat && !i.is_completed).length;
+        document.getElementById(`shopCount-${cat}`).textContent = cnt;
+      });
+
+      document.querySelectorAll(".shop-tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.shopcat === state.shopTab);
+      });
+
+      document.getElementById("shopTitleInp").placeholder = `${SHOP_CAT_LABELS[state.shopTab]}を追加...`;
+      document.getElementById("shopPriorityBox").style.display = state.shopTab === "wish" ? "flex" : "none";
+
+      const tabItems = state.shoppingItems.filter(i => i.category === state.shopTab);
+      const activeItems = tabItems.filter(i => !i.is_completed);
+      const completedItems = tabItems.filter(i => i.is_completed);
+
+      document.getElementById("shopActiveHeader").textContent = `リスト一覧（${activeItems.length}件）`;
+      const activeListEl = document.getElementById("shopActiveList");
+      activeListEl.innerHTML = "";
+
+      if (activeItems.length === 0) {
+        activeListEl.innerHTML = `<div style="text-align:center; padding:28px 12px; background:#fff; border:1px solid #e5e5e5; border-radius:14px; font-size:12px; color:#a3a3a3;">登録されているアイテムはありません</div>`;
+      } else {
+        activeItems.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "shop-item-card";
+
+          const memoHtml = item.memo ? `<div class="shop-item-memo">${escapeHtml(item.memo)}</div>` : "";
+          const starHtml = item.category === "wish"
+            ? `<span class="shop-meta-tag">${"★".repeat(item.priority || 2)}</span>`
+            : "";
+          const priceHtml = item.price
+            ? `<span class="shop-meta-tag">¥${Number(item.price).toLocaleString()}</span>`
+            : "";
+          const urlHtml = item.url
+            ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="shop-meta-link">商品ページ ↗</a>`
+            : "";
+
+          card.innerHTML = `
+            <button type="button" class="shop-check-btn" data-shop-check="${item.id}" title="購入済みにする">✓</button>
+            <div class="shop-item-body">
+              <div class="shop-item-top">
+                <div class="shop-item-title">${escapeHtml(item.title)}</div>
+                <div class="shop-item-actions">
+                  <button type="button" class="shop-mini-icon" data-shop-edit="${item.id}">編集</button>
+                  <button type="button" class="shop-mini-icon" data-shop-del="${item.id}">削除</button>
+                </div>
+              </div>
+              ${memoHtml}
+              <div class="shop-item-meta">
+                <span class="shop-meta-user">登録者：${escapeHtml(item.added_by)}</span>
+                ${starHtml}
+                ${priceHtml}
+                ${urlHtml}
+              </div>
+            </div>
+          `;
+          activeListEl.appendChild(card);
+        });
+      }
+
+      const compSec = document.getElementById("shopCompletedSection");
+      const compToggleBtn = document.getElementById("shopToggleCompletedBtn");
+      const compListEl = document.getElementById("shopCompletedList");
+
+      if (completedItems.length > 0) {
+        compSec.style.display = "block";
+        compToggleBtn.textContent = `${state.shopShowCompleted ? "▼" : "▶"} 購入済み（${completedItems.length}件）`;
+        compListEl.style.display = state.shopShowCompleted ? "block" : "none";
+        compListEl.innerHTML = "";
+
+        completedItems.forEach(item => {
+          const row = document.createElement("div");
+          row.className = "shop-completed-card";
+          row.innerHTML = `
+            <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+              <button type="button" class="shop-completed-check" data-shop-check="${item.id}">✓</button>
+              <span style="font-size:12px; color:#737373; text-decoration:line-through; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(item.title)}</span>
+            </div>
+            <button type="button" class="shop-mini-icon" data-shop-del="${item.id}">削除</button>
+          `;
+          compListEl.appendChild(row);
+        });
+      } else {
+        compSec.style.display = "none";
+      }
+    }
+
     function switchTab(tabName) {
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       document.getElementById(`view-${tabName}`).classList.add("active");
       document.querySelectorAll(".nav-btn").forEach(b => {
         b.classList.toggle("active", b.dataset.tab === tabName);
       });
+      // 買い物タブのときは月バーを隠してスッキリさせる
+      document.getElementById("monthBar").style.display = tabName === "shopping" ? "none" : "flex";
     }
 
     function renderInputSelection() {
@@ -1051,8 +1515,176 @@
       });
     }
 
+    function setupShoppingUI() {
+      // カテゴリー切替
+      document.querySelectorAll(".shop-tab-btn").forEach(btn => {
+        btn.onclick = () => {
+          state.shopTab = btn.dataset.shopcat;
+          renderShoppingList();
+        };
+      });
+
+      // 詳細アコーディオン開閉
+      document.getElementById("shopToggleDetailBtn").onclick = () => {
+        state.shopDetailOpen = !state.shopDetailOpen;
+        document.getElementById("shopDetailFields").classList.toggle("open", state.shopDetailOpen);
+        document.getElementById("shopToggleDetailBtn").textContent = state.shopDetailOpen
+          ? "▲ 詳細を閉じる"
+          : "▼ 詳細を追加（金額・URL・メモ）";
+      };
+
+      // おねだり本気度（星）
+      document.querySelectorAll(".shop-star-btn").forEach(btn => {
+        btn.onclick = () => {
+          state.shopPriority = parseInt(btn.dataset.star, 10);
+          document.querySelectorAll(".shop-star-btn").forEach(s => {
+            s.classList.toggle("active", parseInt(s.dataset.star, 10) <= state.shopPriority);
+          });
+        };
+      });
+
+      // 新規追加フォーム送信
+      document.getElementById("shopAddForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const titleInp = document.getElementById("shopTitleInp");
+        const title = titleInp.value.trim();
+        if (!title) return;
+
+        const priceVal = document.getElementById("shopPriceInp").value;
+        const urlVal = document.getElementById("shopUrlInp").value.trim();
+        const memoVal = document.getElementById("shopMemoInp").value.trim();
+
+        const tempId = crypto.randomUUID ? crypto.randomUUID() : "shop-" + Date.now();
+        const newItem = {
+          id: tempId,
+          title: title,
+          category: state.shopTab,
+          price: priceVal ? parseInt(priceVal, 10) : null,
+          url: urlVal || null,
+          memo: memoVal || null,
+          priority: state.shopTab === "wish" ? state.shopPriority : 2,
+          added_by: state.role === "shun" ? "しゅん" : "ゆう",
+          is_completed: false,
+          created_at: new Date().toISOString()
+        };
+
+        state.shoppingItems.unshift(newItem);
+        saveLocal();
+        renderShoppingList();
+
+        // フォーム初期化
+        titleInp.value = "";
+        document.getElementById("shopPriceInp").value = "";
+        document.getElementById("shopUrlInp").value = "";
+        document.getElementById("shopMemoInp").value = "";
+        state.shopDetailOpen = false;
+        document.getElementById("shopDetailFields").classList.remove("open");
+        document.getElementById("shopToggleDetailBtn").textContent = "▼ 詳細を追加（金額・URL・メモ）";
+        showToast("リストに追加しました！");
+
+        if (sbClient) {
+          const { id, created_at, ...insertPayload } = newItem;
+          const { data, error } = await sbClient.from("shopping_items").insert([insertPayload]).select().single();
+          if (!error && data) {
+            state.shoppingItems = state.shoppingItems.map(i => i.id === tempId ? data : i);
+            saveLocal();
+            renderShoppingList();
+          } else if (error) {
+            showToast(`⚠️ クラウド保存エラー: ${error.message}`);
+          }
+        }
+      };
+
+      // リスト内のクリック（完了・編集・削除）
+      document.getElementById("view-shopping").onclick = async (e) => {
+        const checkId = e.target.dataset.shopCheck;
+        const editId = e.target.dataset.shopEdit;
+        const delId = e.target.dataset.shopDel;
+
+        if (checkId) {
+          const item = state.shoppingItems.find(i => i.id === checkId);
+          if (item) {
+            item.is_completed = !item.is_completed;
+            saveLocal();
+            renderShoppingList();
+            showToast(item.is_completed ? "✅ 購入済みに移動しました" : "リストに戻しました");
+            if (sbClient) {
+              await sbClient.from("shopping_items").update({ is_completed: item.is_completed }).eq("id", checkId);
+            }
+          }
+        }
+
+        if (editId) {
+          const item = state.shoppingItems.find(i => i.id === editId);
+          if (item) {
+            document.getElementById("editShopId").value = item.id;
+            document.getElementById("editShopTitle").value = item.title;
+            document.getElementById("editShopPrice").value = item.price || "";
+            document.getElementById("editShopUrl").value = item.url || "";
+            document.getElementById("editShopMemo").value = item.memo || "";
+            document.getElementById("editShopPriorityWrap").style.display = item.category === "wish" ? "block" : "none";
+            document.getElementById("editShopPriority").value = item.priority || 2;
+            document.getElementById("shopEditModal").classList.add("open");
+          }
+        }
+
+        if (delId) {
+          state.shoppingItems = state.shoppingItems.filter(i => i.id !== delId);
+          saveLocal();
+          renderShoppingList();
+          showToast("削除しました");
+          if (sbClient) {
+            await sbClient.from("shopping_items").delete().eq("id", delId);
+          }
+        }
+      };
+
+      // 購入済み折りたたみ
+      document.getElementById("shopToggleCompletedBtn").onclick = () => {
+        state.shopShowCompleted = !state.shopShowCompleted;
+        renderShoppingList();
+      };
+
+      // 編集モーダル保存
+      document.getElementById("saveShopEditBtn").onclick = async () => {
+        const id = document.getElementById("editShopId").value;
+        const item = state.shoppingItems.find(i => i.id === id);
+        if (item) {
+          const newTitle = document.getElementById("editShopTitle").value.trim();
+          if (!newTitle) { showToast("商品名を入力してね"); return; }
+
+          const priceVal = document.getElementById("editShopPrice").value;
+          item.title = newTitle;
+          item.price = priceVal ? parseInt(priceVal, 10) : null;
+          item.url = document.getElementById("editShopUrl").value.trim() || null;
+          item.memo = document.getElementById("editShopMemo").value.trim() || null;
+          item.priority = parseInt(document.getElementById("editShopPriority").value, 10) || 2;
+
+          saveLocal();
+          renderShoppingList();
+          showToast("更新しました");
+
+          if (sbClient) {
+            await sbClient.from("shopping_items").update({
+              title: item.title,
+              price: item.price,
+              url: item.url,
+              memo: item.memo,
+              priority: item.priority
+            }).eq("id", id);
+          }
+        }
+        document.getElementById("shopEditModal").classList.remove("open");
+      };
+
+      document.getElementById("closeShopEditBtn").onclick = () => {
+        document.getElementById("shopEditModal").classList.remove("open");
+      };
+    }
+
     function setupUI() {
       setupPinLock();
+      setupShoppingUI();
 
       document.getElementById("refreshBtn").onclick = async () => {
         showToast("更新中...");
@@ -1331,6 +1963,7 @@
       loadLocal();
       setupUI();
       renderAll();
+      renderShoppingList();
       await initSupabase();
     });
   </script>
