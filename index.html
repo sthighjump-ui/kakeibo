@@ -32,7 +32,6 @@
     }
     button, input, select { font-family: inherit; }
 
-    /* ロック画面（通常の画面表示として配置し、iPhoneのタッチ不具合を完全に防止） */
     #lockScreen {
       min-height: 100vh;
       background: #0f172a;
@@ -71,6 +70,7 @@
       text-align: center;
       letter-spacing: 0.25em;
     }
+    .pin-input-box::placeholder { font-size: 12px; letter-spacing: 0; color: #94a3b8; }
     .pin-submit-btn {
       padding: 10px 16px;
       border-radius: 10px;
@@ -102,7 +102,6 @@
     .pin-key.empty { visibility: hidden; }
     .pin-key.del-key { background: transparent; border: none; color: #94a3b8; font-size: 20px; }
 
-    /* メインアプリ */
     #mainApp {
       display: none;
       max-width: 480px;
@@ -371,11 +370,10 @@
 </head>
 <body>
 
-  <!-- ロック画面（2310固定） -->
   <div id="lockScreen">
     <div style="font-size: 34px; margin-bottom: 6px;">🔒</div>
     <h2 style="font-size: 20px; font-weight: 900; margin-bottom: 4px;">ふたりの家計簿</h2>
-    <p style="font-size: 12px; color: #94a3b8;">パスコード「2310」を入力してください</p>
+    <p style="font-size: 12px; color: #94a3b8;">4桁のパスコードを入力してください</p>
     <div class="pin-dots" id="pinDots">
       <div class="pin-dot"></div>
       <div class="pin-dot"></div>
@@ -384,7 +382,7 @@
     </div>
     <p id="unlockErr" style="color: #fda4af; font-size: 12px; min-height: 20px;"></p>
     <form class="pin-form" onsubmit="event.preventDefault(); submitFormPin();">
-      <input type="tel" id="pinDirectInput" class="pin-input-box" maxlength="4" inputmode="numeric" placeholder="2310" oninput="onDirectInput(this.value)" />
+      <input type="tel" id="pinDirectInput" class="pin-input-box" maxlength="4" inputmode="numeric" placeholder="4桁の数字" oninput="onDirectInput(this.value)" />
       <button type="submit" class="pin-submit-btn">解除</button>
     </form>
     <div class="pin-pad">
@@ -403,7 +401,6 @@
     </div>
   </div>
 
-  <!-- メイン画面 -->
   <div id="mainApp">
     <div id="toast" class="toast"></div>
 
@@ -702,7 +699,7 @@
       if (pinStr === PASS) {
         openMainApp();
       } else {
-        document.getElementById("unlockErr").textContent = "パスコードが違います（2310）";
+        document.getElementById("unlockErr").textContent = "パスコードが違います";
         setTimeout(function() {
           pinStr = "";
           updateDots();
@@ -1001,437 +998,4 @@
       var compItems = tabItems.filter(function(i) { return i.is_completed; });
 
       document.getElementById("shopActiveHeader").textContent = "リスト一覧（" + activeItems.length + "件）";
-      var aList = document.getElementById("shopActiveList");
-      aList.innerHTML = "";
-      if (activeItems.length === 0) {
-        aList.innerHTML = '<div style="text-align:center; padding:24px; background:#fff; border:1px solid #e5e5e5; border-radius:14px; font-size:12px; color:#a3a3a3;">登録されているアイテムはありません</div>';
-      } else {
-        activeItems.forEach(function(item) {
-          var card = document.createElement("div");
-          card.className = "shop-item-card";
-          var memoH = item.memo ? '<div class="shop-item-memo">' + esc(item.memo) + '</div>' : '';
-          var starH = item.category === "wish" ? '<span class="shop-meta-tag">' + "★".repeat(item.priority || 2) + '</span>' : '';
-          var priceH = item.price ? '<span class="shop-meta-tag">¥' + Number(item.price).toLocaleString() + '</span>' : '';
-          var urlH = item.url ? '<a href="' + esc(item.url) + '" target="_blank" class="shop-meta-link">商品ページ ↗</a>' : '';
-          card.innerHTML =
-            '<button type="button" class="shop-check-btn" data-scheck="' + item.id + '">✓</button>' +
-            '<div class="shop-item-body"><div class="shop-item-top"><div class="shop-item-title">' + esc(item.title) + '</div>' +
-            '<div class="shop-item-actions"><button type="button" class="shop-mini-icon" data-sedit="' + item.id + '">編集</button>' +
-            '<button type="button" class="shop-mini-icon" data-sdel="' + item.id + '">削除</button></div></div>' +
-            memoH + '<div class="shop-item-meta"><span class="shop-meta-user">登録者：' + esc(item.added_by) + '</span>' + starH + priceH + urlH + '</div></div>';
-          aList.appendChild(card);
-        });
-      }
-
-      var cSec = document.getElementById("shopCompletedSection");
-      var cBtn = document.getElementById("shopToggleCompletedBtn");
-      var cList = document.getElementById("shopCompletedList");
-      if (compItems.length > 0) {
-        cSec.style.display = "block";
-        cBtn.textContent = (state.shopShowCompleted ? "▼" : "▶") + " 購入済み（" + compItems.length + "件）";
-        cList.style.display = state.shopShowCompleted ? "block" : "none";
-        cList.innerHTML = "";
-        compItems.forEach(function(item) {
-          var row = document.createElement("div");
-          row.className = "shop-completed-card";
-          row.innerHTML =
-            '<div style="display:flex; align-items:center; gap:8px; min-width:0;"><button type="button" class="shop-completed-check" data-scheck="' + item.id + '">✓</button>' +
-            '<span style="font-size:12px; color:#737373; text-decoration:line-through; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + esc(item.title) + '</span></div>' +
-            '<button type="button" class="shop-mini-icon" data-sdel="' + item.id + '">削除</button>';
-          cList.appendChild(row);
-        });
-      } else {
-        cSec.style.display = "none";
-      }
-    }
-
-    function initApp() {
-      loadLocal();
-
-      document.getElementById("refreshBtn").onclick = function() { cloudSync(true); };
-      document.getElementById("lockNowBtn").onclick = lockMainApp;
-
-      var catGrid = document.getElementById("catSelector");
-      var editCatSel = document.getElementById("editTxCategory");
-      CATS.forEach(function(c) {
-        var b = document.createElement("button");
-        b.type = "button";
-        b.className = "cat-btn" + (c.id === state.selectedCat ? " selected" : "");
-        b.setAttribute("data-cat", c.id);
-        b.innerHTML = '<span class="c-ico">' + c.icon + '</span>' + c.id;
-        b.onclick = function() { state.selectedCat = c.id; renderInput(); };
-        catGrid.appendChild(b);
-
-        var opt = document.createElement("option");
-        opt.value = c.id;
-        opt.textContent = c.icon + " " + c.id;
-        editCatSel.appendChild(opt);
-      });
-
-      var pad = document.getElementById("numpadGrid");
-      ["7", "8", "9", "4", "5", "6", "1", "2", "3", "00", "0", "⌫"].forEach(function(k) {
-        var b = document.createElement("button");
-        b.type = "button";
-        b.className = "num-btn";
-        b.textContent = k;
-        b.onclick = function() {
-          if (k === "⌫") state.keypadStr = state.keypadStr.slice(0, -1);
-          else if (state.keypadStr.length < 7) state.keypadStr += k;
-          renderInput();
-        };
-        pad.appendChild(b);
-      });
-
-      document.querySelectorAll(".nav-btn").forEach(function(b) {
-        b.onclick = function() { switchTab(b.getAttribute("data-tab")); };
-      });
-
-      document.getElementById("roleShunBtn").onclick = function() { state.role = "shun"; renderAll(); };
-      document.getElementById("roleYuBtn").onclick = function() { state.role = "yu"; renderAll(); };
-
-      document.getElementById("prevMonthBtn").onclick = function() {
-        var p = state.currentMonth.split("-").map(Number);
-        var d = new Date(p[0], p[1] - 2, 1);
-        state.currentMonth = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
-        renderAll();
-      };
-      document.getElementById("nextMonthBtn").onclick = function() {
-        var p = state.currentMonth.split("-").map(Number);
-        var d = new Date(p[0], p[1], 1);
-        state.currentMonth = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
-        renderAll();
-      };
-
-      document.getElementById("submitExpenseBtn").onclick = async function() {
-        var amt = parseInt(state.keypadStr || "0", 10);
-        if (amt <= 0) { toast("金額を入力してね！"); return; }
-        var memo = document.getElementById("memoInput").value.trim();
-        var item = {
-          id: "tx-" + Date.now(),
-          month: state.currentMonth,
-          date: state.currentMonth + "-" + String(new Date().getDate()).padStart(2, "0"),
-          category: state.selectedCat,
-          title: memo || state.selectedCat,
-          amount: amt,
-          payer: state.role,
-          source: "manual",
-          thanked: false
-        };
-        state.expenses.push(item);
-        state.keypadStr = "";
-        document.getElementById("memoInput").value = "";
-        renderInput();
-        saveLocal();
-        renderAll();
-        switchTab("home");
-        toast("登録しました！");
-        if (sb) {
-          setSync("syncing");
-          var res = await sb.from("kakeibo_expenses").upsert(item);
-          setSync(res.error ? "error" : "synced", res.error ? res.error.message : "");
-        }
-      };
-
-      document.getElementById("txListContainer").onclick = async function(e) {
-        var tid = e.target.getAttribute("data-thank");
-        var eid = e.target.getAttribute("data-edit");
-        if (tid) {
-          var tx = state.expenses.find(function(x) { return x.id === tid; });
-          if (tx) {
-            tx.thanked = !tx.thanked;
-            saveLocal();
-            renderAll();
-            if (tx.thanked) toast("💖 ありがとうを送りました！");
-            if (sb) {
-              setSync("syncing");
-              var res = await sb.from("kakeibo_expenses").upsert(tx);
-              setSync(res.error ? "error" : "synced", res.error ? res.error.message : "");
-            }
-          }
-        }
-        if (eid) {
-          var tx2 = state.expenses.find(function(x) { return x.id === eid; });
-          if (tx2) {
-            document.getElementById("editTxId").value = tx2.id;
-            document.getElementById("editTxPayer").value = tx2.payer;
-            document.getElementById("editTxCategory").value = tx2.category;
-            document.getElementById("editTxAmount").value = tx2.amount;
-            document.getElementById("editTxTitle").value = tx2.title;
-            document.getElementById("editModal").classList.add("open");
-          }
-        }
-      };
-
-      document.getElementById("saveEditTxBtn").onclick = async function() {
-        var id = document.getElementById("editTxId").value;
-        var tx = state.expenses.find(function(x) { return x.id === id; });
-        if (tx) {
-          tx.payer = document.getElementById("editTxPayer").value;
-          tx.category = document.getElementById("editTxCategory").value;
-          tx.amount = parseInt(document.getElementById("editTxAmount").value || "0", 10);
-          tx.title = document.getElementById("editTxTitle").value.trim() || tx.category;
-          saveLocal();
-          renderAll();
-          toast("更新しました");
-          if (sb) {
-            setSync("syncing");
-            var res = await sb.from("kakeibo_expenses").upsert(tx);
-            setSync(res.error ? "error" : "synced", res.error ? res.error.message : "");
-          }
-        }
-        document.getElementById("editModal").classList.remove("open");
-      };
-
-      document.getElementById("deleteTxBtn").onclick = async function() {
-        var id = document.getElementById("editTxId").value;
-        state.expenses = state.expenses.filter(function(x) { return x.id !== id; });
-        saveLocal();
-        renderAll();
-        document.getElementById("editModal").classList.remove("open");
-        toast("削除しました");
-        if (sb) {
-          setSync("syncing");
-          var res = await sb.from("kakeibo_expenses").delete().eq("id", id);
-          setSync(res.error ? "error" : "synced", res.error ? res.error.message : "");
-        }
-      };
-      document.getElementById("closeEditModalBtn").onclick = function() { document.getElementById("editModal").classList.remove("open"); };
-
-      document.getElementById("editRentBtn").onclick = function() {
-        document.getElementById("rentAmountInput").value = getMeta(state.currentMonth).rent_amount;
-        document.getElementById("rentModal").classList.add("open");
-      };
-      document.getElementById("saveRentBtn").onclick = async function() {
-        var meta = getMeta(state.currentMonth);
-        meta.rent_amount = parseInt(document.getElementById("rentAmountInput").value || "0", 10);
-        saveLocal();
-        renderAll();
-        document.getElementById("rentModal").classList.remove("open");
-        toast("家賃を更新しました");
-        if (sb) {
-          setSync("syncing");
-          var res = await sb.from("kakeibo_months").upsert(meta);
-          setSync(res.error ? "error" : "synced", res.error ? res.error.message : "");
-        }
-      };
-      document.getElementById("closeRentModalBtn").onclick = function() { document.getElementById("rentModal").classList.remove("open"); };
-
-      document.getElementById("thankRentBtn").onclick = async function() {
-        var meta = getMeta(state.currentMonth);
-        meta.rent_thanked = !meta.rent_thanked;
-        saveLocal();
-        renderAll();
-        if (meta.rent_thanked) toast("💖 家賃のありがとうを送りました！");
-        if (sb) {
-          setSync("syncing");
-          var res = await sb.from("kakeibo_months").upsert(meta);
-          setSync(res.error ? "error" : "synced", res.error ? res.error.message : "");
-        }
-      };
-
-      document.getElementById("mfSampleBtn").onclick = async function() {
-        var samples = [
-          { title: "ツルヤ 松本店", category: "スーパー", amount: 4820, date: state.currentMonth + "-18" },
-          { title: "中部電力ミライズ", category: "電気", amount: 7450, date: state.currentMonth + "-19" }
-        ];
-        var added = 0;
-        for (var i = 0; i < samples.length; i++) {
-          var s = samples[i];
-          var dup = state.expenses.some(function(e) { return e.month === state.currentMonth && e.title === s.title && e.amount === s.amount; });
-          if (!dup) {
-            var item = { id: "mf-" + Date.now() + "-" + i, month: state.currentMonth, date: s.date, category: s.category, title: s.title, amount: s.amount, payer: "shun", source: "mf", thanked: false };
-            state.expenses.push(item);
-            if (sb) await sb.from("kakeibo_expenses").upsert(item);
-            added++;
-          }
-        }
-        saveLocal();
-        renderAll();
-        switchTab("home");
-        toast(added > 0 ? "MF明細を" + added + "件取り込みました！" : "重複データはスキップしました");
-      };
-
-      document.getElementById("mfFileInput").onchange = function(e) {
-        var file = e.target.files[0];
-        if (!file) return;
-        var reader = new FileReader();
-        reader.onload = async function(ev) {
-          var lines = ev.target.result.split(/\r?\n/);
-          var added = 0;
-          var allowed = ["食費", "日用品", "水道・光熱費", "通信費"];
-          for (var i = 1; i < lines.length; i++) {
-            var cols = lines[i].split(",").map(function(c) { return c.replace(/^"|"$/g, ""); });
-            if (cols.length < 6) continue;
-            var dStr = (cols[1] || "").replace(/\//g, "-") || (state.currentMonth + "-01");
-            var title = cols[2] || "MF明細";
-            var amt = Math.abs(parseInt(cols[3] || "0", 10));
-            var big = cols[5] || "";
-            if (amt > 0 && allowed.some(function(a) { return big.indexOf(a) >= 0; })) {
-              var mCat = big.indexOf("食費") >= 0 ? "スーパー" : (big.indexOf("日用品") >= 0 ? "日用品" : (big.indexOf("光熱") >= 0 ? "電気" : "通信・ネット"));
-              var item = { id: "mf-" + Date.now() + "-" + i, month: dStr.slice(0, 7) || state.currentMonth, date: dStr, category: mCat, title: title, amount: amt, payer: "shun", source: "mf", thanked: false };
-              state.expenses.push(item);
-              if (sb) await sb.from("kakeibo_expenses").upsert(item);
-              added++;
-            }
-          }
-          saveLocal();
-          renderAll();
-          switchTab("home");
-          toast("MFの共通費を" + added + "件取り込みました！");
-        };
-        reader.readAsText(file, "Shift_JIS");
-      };
-
-      document.getElementById("ratioSlider").oninput = function(e) { state.shunRatio = parseInt(e.target.value, 10); saveLocal(); renderAll(); };
-      document.querySelectorAll(".ratio-preset").forEach(function(b) {
-        b.onclick = function() { state.shunRatio = parseInt(b.getAttribute("data-val"), 10); saveLocal(); renderAll(); };
-      });
-      document.getElementById("toggleSettleBtn").onclick = async function() {
-        var meta = getMeta(state.currentMonth);
-        meta.settled = !meta.settled;
-        saveLocal();
-        renderAll();
-        toast(meta.settled ? "✅ 精算完了にしました！" : "精算済みを解除しました");
-        if (sb) {
-          setSync("syncing");
-          var res = await sb.from("kakeibo_months").upsert(meta);
-          setSync(res.error ? "error" : "synced", res.error ? res.error.message : "");
-        }
-      };
-
-      document.querySelectorAll(".shop-tab-btn").forEach(function(b) {
-        b.onclick = function() { state.shopTab = b.getAttribute("data-shopcat"); renderShop(); };
-      });
-      document.getElementById("shopToggleDetailBtn").onclick = function() {
-        state.shopDetailOpen = !state.shopDetailOpen;
-        document.getElementById("shopDetailFields").classList.toggle("open", state.shopDetailOpen);
-        document.getElementById("shopToggleDetailBtn").textContent = state.shopDetailOpen ? "▲ 詳細を閉じる" : "▼ 詳細を追加（金額・URL・メモ）";
-      };
-      document.querySelectorAll(".shop-star-btn").forEach(function(b) {
-        b.onclick = function() {
-          state.shopPriority = parseInt(b.getAttribute("data-star"), 10);
-          document.querySelectorAll(".shop-star-btn").forEach(function(s) {
-            s.classList.toggle("active", parseInt(s.getAttribute("data-star"), 10) <= state.shopPriority);
-          });
-        };
-      });
-
-      document.getElementById("shopAddForm").onsubmit = async function(e) {
-        e.preventDefault();
-        var title = document.getElementById("shopTitleInp").value.trim();
-        if (!title) { toast("商品名を入力してね"); return; }
-        var pVal = document.getElementById("shopPriceInp").value;
-        var uVal = document.getElementById("shopUrlInp").value.trim();
-        var mVal = document.getElementById("shopMemoInp").value.trim();
-        var tempId = "shop-" + Date.now();
-        var newItem = {
-          id: tempId,
-          title: title,
-          category: state.shopTab,
-          price: pVal ? parseInt(pVal, 10) : null,
-          url: uVal || null,
-          memo: mVal || null,
-          priority: state.shopTab === "wish" ? state.shopPriority : 2,
-          added_by: state.role === "shun" ? "しゅん" : "ゆう",
-          is_completed: false,
-          created_at: new Date().toISOString()
-        };
-        state.shoppingItems.unshift(newItem);
-        saveLocal();
-        renderShop();
-        document.getElementById("shopTitleInp").value = "";
-        document.getElementById("shopPriceInp").value = "";
-        document.getElementById("shopUrlInp").value = "";
-        document.getElementById("shopMemoInp").value = "";
-        state.shopDetailOpen = false;
-        document.getElementById("shopDetailFields").classList.remove("open");
-        toast("追加しました！");
-        if (sb) {
-          setSync("syncing");
-          var payload = { title: newItem.title, category: newItem.category, price: newItem.price, url: newItem.url, memo: newItem.memo, priority: newItem.priority, added_by: newItem.added_by, is_completed: false };
-          var res = await sb.from("shopping_items").insert([payload]).select().single();
-          if (!res.error && res.data) {
-            state.shoppingItems = state.shoppingItems.map(function(i) { return i.id === tempId ? res.data : i; });
-            saveLocal();
-            renderShop();
-            setSync("synced");
-          } else if (res.error) {
-            setSync("error", "買い物(" + res.error.message + ")");
-          }
-        }
-      };
-
-      document.getElementById("view-shopping").onclick = async function(e) {
-        var cid = e.target.getAttribute("data-scheck");
-        var eid = e.target.getAttribute("data-sedit");
-        var did = e.target.getAttribute("data-sdel");
-        if (cid) {
-          var item = state.shoppingItems.find(function(i) { return String(i.id) === String(cid); });
-          if (item) {
-            item.is_completed = !item.is_completed;
-            saveLocal();
-            renderShop();
-            if (sb) await sb.from("shopping_items").update({ is_completed: item.is_completed }).eq("id", cid);
-          }
-        }
-        if (eid) {
-          var item2 = state.shoppingItems.find(function(i) { return String(i.id) === String(eid); });
-          if (item2) {
-            document.getElementById("editShopId").value = item2.id;
-            document.getElementById("editShopTitle").value = item2.title;
-            document.getElementById("editShopPrice").value = item2.price || "";
-            document.getElementById("editShopUrl").value = item2.url || "";
-            document.getElementById("editShopMemo").value = item2.memo || "";
-            document.getElementById("editShopPriorityWrap").style.display = item2.category === "wish" ? "block" : "none";
-            document.getElementById("editShopPriority").value = item2.priority || 2;
-            document.getElementById("shopEditModal").classList.add("open");
-          }
-        }
-        if (did) {
-          state.shoppingItems = state.shoppingItems.filter(function(i) { return String(i.id) !== String(did); });
-          saveLocal();
-          renderShop();
-          toast("削除しました");
-          if (sb) await sb.from("shopping_items").delete().eq("id", did);
-        }
-      };
-
-      document.getElementById("shopToggleCompletedBtn").onclick = function() {
-        state.shopShowCompleted = !state.shopShowCompleted;
-        renderShop();
-      };
-      document.getElementById("saveShopEditBtn").onclick = async function() {
-        var id = document.getElementById("editShopId").value;
-        var item = state.shoppingItems.find(function(i) { return String(i.id) === String(id); });
-        if (item) {
-          var t = document.getElementById("editShopTitle").value.trim();
-          if (!t) return;
-          var pv = document.getElementById("editShopPrice").value;
-          item.title = t;
-          item.price = pv ? parseInt(pv, 10) : null;
-          item.url = document.getElementById("editShopUrl").value.trim() || null;
-          item.memo = document.getElementById("editShopMemo").value.trim() || null;
-          item.priority = parseInt(document.getElementById("editShopPriority").value, 10) || 2;
-          saveLocal();
-          renderShop();
-          toast("更新しました");
-          if (sb) await sb.from("shopping_items").update({ title: item.title, price: item.price, url: item.url, memo: item.memo, priority: item.priority }).eq("id", id);
-        }
-        document.getElementById("shopEditModal").classList.remove("open");
-      };
-      document.getElementById("closeShopEditBtn").onclick = function() { document.getElementById("shopEditModal").classList.remove("open"); };
-
-      renderAll();
-      renderShop();
-      if (window.supabase) {
-        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-        cloudSync(false);
-      } else {
-        setSync("error", "Supabase読込失敗");
-      }
-    }
-
-    initApp();
-  </script>
-</body>
-</html>
+      var aList = document.getElementBy
