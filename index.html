@@ -31,8 +31,11 @@
       color: var(--text);
       line-height: 1.5;
       min-height: 100vh;
+      overflow-x: hidden;
+      width: 100%;
     }
     .app-wrap {
+      width: 100%;
       max-width: 480px;
       margin: 0 auto;
       min-height: 100vh;
@@ -40,6 +43,7 @@
       box-shadow: 0 0 24px rgba(15, 23, 42, 0.06);
       position: relative;
       padding-bottom: 96px;
+      overflow-x: hidden;
     }
     header {
       position: sticky;
@@ -48,7 +52,7 @@
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 10px 12px;
+      padding: 8px 10px;
     }
     .header-top {
       display: flex;
@@ -56,15 +60,54 @@
       align-items: center;
       gap: 4px;
     }
-    .brand { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 4px; white-space: nowrap; }
-    .header-actions { display: flex; align-items: center; gap: 4px; }
+    .brand {
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .sync-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      border: 1px solid transparent;
+    }
+    .sync-badge.syncing {
+      background: var(--warn-bg);
+      color: #92400e;
+      border-color: #fcd34d;
+    }
+    .sync-badge.synced {
+      background: var(--ok-bg);
+      color: #065f46;
+      border-color: #a7f3d0;
+    }
+    .sync-badge.error {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
     .icon-btn {
       border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
-      padding: 5px 8px;
+      padding: 4px 7px;
       border-radius: 999px;
       cursor: pointer;
       display: flex;
@@ -83,9 +126,9 @@
     .user-toggle button {
       border: none;
       background: transparent;
-      padding: 4px 9px;
+      padding: 3px 7px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
       color: var(--sub);
       cursor: pointer;
@@ -129,8 +172,8 @@
       border-radius: 999px;
     }
 
-    main { padding: 14px; }
-    .view { display: none; }
+    main { padding: 14px; width: 100%; }
+    .view { display: none; width: 100%; }
     .view.active { display: block; }
 
     .card {
@@ -140,6 +183,7 @@
       padding: 15px;
       margin-bottom: 12px;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      width: 100%;
     }
     .card-title {
       font-size: 12px;
@@ -165,7 +209,7 @@
     .ratio-shun { background: var(--shun); height: 100%; transition: width 0.3s; }
     .ratio-yu { background: var(--yu); height: 100%; transition: width 0.3s; }
     .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .split-box { padding: 10px; border-radius: 12px; }
+    .split-box { padding: 10px; border-radius: 12px; min-width: 0; }
     .split-box.shun { background: var(--shun-bg); border: 1px solid #bfdbfe; }
     .split-box.yu { background: var(--yu-bg); border: 1px solid #fecdd3; }
     .split-box .name { font-size: 11px; font-weight: 800; }
@@ -188,7 +232,7 @@
     .util-chip .u-name { font-size: 12px; font-weight: 800; }
     .util-chip .u-stat { font-size: 11px; font-weight: 700; margin-top: 2px; }
 
-    .rent-row { display: flex; justify-content: space-between; align-items: center; }
+    .rent-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .rent-amt { font-size: 20px; font-weight: 900; color: var(--yu); }
     .mini-btn {
       border: 1px solid var(--border);
@@ -198,6 +242,7 @@
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .tx-item {
@@ -209,7 +254,7 @@
       gap: 8px;
     }
     .tx-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .tx-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .tx-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
     .tx-ico {
       width: 38px;
       height: 38px;
@@ -221,7 +266,7 @@
       font-size: 18px;
       flex-shrink: 0;
     }
-    .tx-info { min-width: 0; }
+    .tx-info { min-width: 0; flex: 1; }
     .tx-title { font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .tx-meta { font-size: 11px; color: var(--sub); display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 2px; }
     .badge { font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 6px; }
@@ -240,6 +285,7 @@
       cursor: pointer;
       font-weight: 700;
       color: var(--sub);
+      white-space: nowrap;
     }
     .act-btn.thanked { background: #ffe4e6; border-color: #fecdd3; color: var(--yu); }
 
@@ -271,8 +317,10 @@
       padding: 10px 12px;
       border: 1.5px solid var(--border);
       border-radius: 12px;
-      font-size: 14px;
+      font-size: 16px;
       margin-bottom: 12px;
+      background: #fff;
+      color: var(--text);
     }
     .numpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .num-btn {
@@ -283,6 +331,7 @@
       font-size: 20px;
       font-weight: 800;
       cursor: pointer;
+      color: var(--text);
     }
     .num-btn:active { background: #e2e8f0; }
     .primary-btn {
@@ -333,7 +382,6 @@
     .slider-wrap { margin: 12px 0; }
     input[type="range"] { width: 100%; }
 
-    /* 買い物・おねだりリスト（モノトーン＆ミニマルスタイル） */
     .shop-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -389,9 +437,10 @@
     }
     .shop-title-inp {
       flex: 1;
+      min-width: 0;
       border: none;
       background: transparent;
-      font-size: 14px;
+      font-size: 16px;
       color: #171717;
       outline: none;
     }
@@ -406,6 +455,7 @@
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .shop-add-btn:active { opacity: 0.8; }
     .shop-detail-toggle {
@@ -428,7 +478,6 @@
       display: none;
       margin-top: 10px;
       padding-top: 4px;
-      space-y: 8px;
     }
     .shop-detail-fields.open { display: block; }
     .shop-sub-grid {
@@ -442,8 +491,8 @@
       background: #fafafa;
       border: 1px solid #e5e5e5;
       border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 12px;
+      padding: 8px 10px;
+      font-size: 16px;
       color: #171717;
       outline: none;
     }
@@ -594,7 +643,6 @@
       flex-shrink: 0;
     }
 
-    /* 5タブナビゲーション */
     nav.bottom-nav {
       position: fixed;
       bottom: 0;
@@ -653,7 +701,9 @@
       padding: 10px;
       border: 1.5px solid var(--border);
       border-radius: 10px;
-      font-size: 14px;
+      font-size: 16px;
+      background: #fff;
+      color: var(--text);
     }
     .modal-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
     .danger-btn {
@@ -789,8 +839,9 @@
       <div class="header-top">
         <div class="brand">💑 ふたりの家計簿</div>
         <div class="header-actions">
+          <span id="syncStatusBadge" class="sync-badge syncing">⏳ 同期中</span>
           <button id="refreshBtn" class="icon-btn">🔄 更新</button>
-          <button id="passModalBtn" class="icon-btn locked">🔒 ロック</button>
+          <button id="passModalBtn" class="icon-btn locked">🔒</button>
           <div class="user-toggle">
             <button id="roleShunBtn" class="active-shun">しゅん</button>
             <button id="roleYuBtn">ゆう</button>
@@ -802,7 +853,7 @@
     <div class="month-bar" id="monthBar">
       <button id="prevMonthBtn" class="month-nav-btn">◀</button>
       <div class="month-label">
-        <span id="currentMonthLabel">2026年11月</span>
+        <span id="currentMonthLabel">2026年12月</span>
         <span id="settledBadge" class="settled-pill" style="display:none;">✅ 精算済み</span>
       </div>
       <button id="nextMonthBtn" class="month-nav-btn">▶</button>
@@ -874,7 +925,7 @@
             <div class="num" id="keypadDisplay">¥0</div>
           </div>
           <div class="cat-grid" id="catSelector"></div>
-          <input type="text" id="memoInput" class="memo-input" placeholder="メモ（例：ツルヤ、電気代11月分など）" />
+          <input type="text" id="memoInput" class="memo-input" placeholder="メモ（例：ツルヤ、電気代12月分など）" />
           <div class="numpad" id="numpadGrid"></div>
           <button id="submitExpenseBtn" class="primary-btn">この金額を登録する</button>
         </div>
@@ -895,7 +946,6 @@
         </div>
       </section>
 
-      <!-- 新規追加：買い物・おねだりリストビュー -->
       <section id="view-shopping" class="view">
         <div class="shop-tabs">
           <button class="shop-tab-btn active" data-shopcat="daily">
@@ -981,7 +1031,6 @@
     </nav>
   </div>
 
-  <!-- 家計簿編集モーダル -->
   <div id="editModal" class="modal-backdrop">
     <div class="modal-card">
       <div class="modal-title">✏️ 履歴の編集・削除</div>
@@ -1005,7 +1054,6 @@
     </div>
   </div>
 
-  <!-- 買い物アイテム編集モーダル -->
   <div id="shopEditModal" class="modal-backdrop">
     <div class="modal-card">
       <div class="modal-title">アイテムの編集</div>
@@ -1089,9 +1137,14 @@
       wish: "おねだり"
     };
 
+    function getCurrentYearMonth() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+    }
+
     let state = {
       role: "shun",
-      currentMonth: "2026-11",
+      currentMonth: getCurrentYearMonth(),
       shunRatio: 50,
       keypadStr: "",
       selectedCat: "スーパー",
@@ -1106,6 +1159,19 @@
     };
 
     let sbClient = null;
+
+    function setSyncStatus(status) {
+      const el = document.getElementById("syncStatusBadge");
+      if (!el) return;
+      el.className = "sync-badge " + status;
+      if (status === "syncing") {
+        el.textContent = "⏳ 同期中";
+      } else if (status === "synced") {
+        el.textContent = "✅ 同期済";
+      } else {
+        el.textContent = "⚠️ 未同期";
+      }
+    }
 
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -1161,9 +1227,11 @@
 
     async function fetchLatestFromCloud(notify = false) {
       if (!sbClient) {
+        setSyncStatus("error");
         if (notify) showToast("⚠️ クラウド未接続です");
         return;
       }
+      setSyncStatus("syncing");
       try {
         const [expRes, metaRes, shopRes] = await Promise.all([
           sbClient.from("kakeibo_expenses").select("*"),
@@ -1172,12 +1240,17 @@
         ]);
 
         if (expRes.error || metaRes.error) {
-          if (notify) showToast(`⚠️ 同期エラーが発生しました`);
+          setSyncStatus("error");
+          const errMsg = expRes.error?.message || metaRes.error?.message || "取得エラー";
+          if (notify) showToast(`⚠️ 同期エラー: ${errMsg}`);
           return;
         }
 
         state.expenses = expRes.data || [];
+        state.monthMeta = {};
         (metaRes.data || []).forEach(row => { state.monthMeta[row.month] = row; });
+        ensureMonthMeta(state.currentMonth);
+
         if (!shopRes.error && shopRes.data) {
           state.shoppingItems = shopRes.data;
         }
@@ -1185,14 +1258,19 @@
         saveLocal();
         renderAll();
         renderShoppingList();
-        if (notify) showToast(`☁️ 最新データに更新しました`);
+        setSyncStatus("synced");
+        if (notify) showToast("☁️ 同期済になりました");
       } catch (err) {
+        setSyncStatus("error");
         if (notify) showToast("⚠️ 通信エラーが発生しました");
       }
     }
 
     async function initSupabase() {
-      if (!SUPABASE_URL || !SUPABASE_KEY || !window.supabase) return;
+      if (!SUPABASE_URL || !SUPABASE_KEY || !window.supabase) {
+        setSyncStatus("error");
+        return;
+      }
 
       try {
         sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -1210,31 +1288,47 @@
           })
           .subscribe();
       } catch (err) {
+        setSyncStatus("error");
         console.error(err);
       }
     }
 
     async function syncExpenseUpsert(item) {
       saveLocal();
-      if (sbClient) {
-        const { error } = await sbClient.from("kakeibo_expenses").upsert(item);
-        if (error) showToast(`⚠️ クラウド保存失敗: ${error.message}`);
+      if (!sbClient) { setSyncStatus("error"); return; }
+      setSyncStatus("syncing");
+      const { error } = await sbClient.from("kakeibo_expenses").upsert(item);
+      if (error) {
+        setSyncStatus("error");
+        showToast(`⚠️ クラウド保存失敗: ${error.message}`);
+      } else {
+        setSyncStatus("synced");
       }
     }
 
     async function syncExpenseDelete(id) {
       saveLocal();
-      if (sbClient) {
-        const { error } = await sbClient.from("kakeibo_expenses").delete().eq("id", id);
-        if (error) showToast(`⚠️ 削除同期失敗: ${error.message}`);
+      if (!sbClient) { setSyncStatus("error"); return; }
+      setSyncStatus("syncing");
+      const { error } = await sbClient.from("kakeibo_expenses").delete().eq("id", id);
+      if (error) {
+        setSyncStatus("error");
+        showToast(`⚠️ 削除同期失敗: ${error.message}`);
+      } else {
+        setSyncStatus("synced");
       }
     }
 
     async function syncMonthMetaUpsert(meta) {
       saveLocal();
-      if (sbClient) {
-        const { error } = await sbClient.from("kakeibo_months").upsert(meta);
-        if (error) showToast(`⚠️ クラウド保存失敗: ${error.message}`);
+      if (!sbClient) { setSyncStatus("error"); return; }
+      setSyncStatus("syncing");
+      const { error } = await sbClient.from("kakeibo_months").upsert(meta);
+      if (error) {
+        setSyncStatus("error");
+        showToast(`⚠️ クラウド保存失敗: ${error.message}`);
+      } else {
+        setSyncStatus("synced");
       }
     }
 
@@ -1252,7 +1346,10 @@
       const subBtn = document.getElementById("submitExpenseBtn");
       subBtn.className = state.role === "yu" ? "primary-btn yu-mode" : "primary-btn";
 
-      const monthTx = state.expenses.filter(e => e.month === m);
+      const monthTx = state.expenses
+        .filter(e => e.month === m)
+        .sort((a, b) => (a.date || "").localeCompare(b.date || "") || (a.id || "").localeCompare(b.id || ""));
+
       let shunTotal = 0;
       let yuTotal = Number(meta.rent_amount) || 0;
 
@@ -1316,7 +1413,7 @@
               <div class="tx-ico">${getCatIcon(tx.category)}</div>
               <div class="tx-info">
                 <div class="tx-title">${escapeHtml(tx.title || tx.category)}</div>
-                <div class="tx-meta">${tx.date.slice(5)} ${payerBadge} ${mfBadge}</div>
+                <div class="tx-meta">${(tx.date || "").slice(5)} ${payerBadge} ${mfBadge}</div>
               </div>
             </div>
             <div class="tx-right">
@@ -1352,7 +1449,6 @@
       settleBtn.className = meta.settled ? "primary-btn" : "primary-btn ok-mode";
     }
 
-    // 買い物リストの描画
     function renderShoppingList() {
       ["daily", "appliance", "wish"].forEach(cat => {
         const cnt = state.shoppingItems.filter(i => i.category === cat && !i.is_completed).length;
@@ -1448,7 +1544,6 @@
       document.querySelectorAll(".nav-btn").forEach(b => {
         b.classList.toggle("active", b.dataset.tab === tabName);
       });
-      // 買い物タブのときは月バーを隠してスッキリさせる
       document.getElementById("monthBar").style.display = tabName === "shopping" ? "none" : "flex";
     }
 
@@ -1516,7 +1611,6 @@
     }
 
     function setupShoppingUI() {
-      // カテゴリー切替
       document.querySelectorAll(".shop-tab-btn").forEach(btn => {
         btn.onclick = () => {
           state.shopTab = btn.dataset.shopcat;
@@ -1524,7 +1618,6 @@
         };
       });
 
-      // 詳細アコーディオン開閉
       document.getElementById("shopToggleDetailBtn").onclick = () => {
         state.shopDetailOpen = !state.shopDetailOpen;
         document.getElementById("shopDetailFields").classList.toggle("open", state.shopDetailOpen);
@@ -1533,7 +1626,6 @@
           : "▼ 詳細を追加（金額・URL・メモ）";
       };
 
-      // おねだり本気度（星）
       document.querySelectorAll(".shop-star-btn").forEach(btn => {
         btn.onclick = () => {
           state.shopPriority = parseInt(btn.dataset.star, 10);
@@ -1543,7 +1635,6 @@
         };
       });
 
-      // 新規追加フォーム送信
       document.getElementById("shopAddForm").onsubmit = async (e) => {
         e.preventDefault();
         const titleInp = document.getElementById("shopTitleInp");
@@ -1572,7 +1663,6 @@
         saveLocal();
         renderShoppingList();
 
-        // フォーム初期化
         titleInp.value = "";
         document.getElementById("shopPriceInp").value = "";
         document.getElementById("shopUrlInp").value = "";
@@ -1583,19 +1673,21 @@
         showToast("リストに追加しました！");
 
         if (sbClient) {
+          setSyncStatus("syncing");
           const { id, created_at, ...insertPayload } = newItem;
           const { data, error } = await sbClient.from("shopping_items").insert([insertPayload]).select().single();
           if (!error && data) {
             state.shoppingItems = state.shoppingItems.map(i => i.id === tempId ? data : i);
             saveLocal();
             renderShoppingList();
+            setSyncStatus("synced");
           } else if (error) {
+            setSyncStatus("error");
             showToast(`⚠️ クラウド保存エラー: ${error.message}`);
           }
         }
       };
 
-      // リスト内のクリック（完了・編集・削除）
       document.getElementById("view-shopping").onclick = async (e) => {
         const checkId = e.target.dataset.shopCheck;
         const editId = e.target.dataset.shopEdit;
@@ -1609,7 +1701,9 @@
             renderShoppingList();
             showToast(item.is_completed ? "✅ 購入済みに移動しました" : "リストに戻しました");
             if (sbClient) {
-              await sbClient.from("shopping_items").update({ is_completed: item.is_completed }).eq("id", checkId);
+              setSyncStatus("syncing");
+              const { error } = await sbClient.from("shopping_items").update({ is_completed: item.is_completed }).eq("id", checkId);
+              setSyncStatus(error ? "error" : "synced");
             }
           }
         }
@@ -1634,18 +1728,18 @@
           renderShoppingList();
           showToast("削除しました");
           if (sbClient) {
-            await sbClient.from("shopping_items").delete().eq("id", delId);
+            setSyncStatus("syncing");
+            const { error } = await sbClient.from("shopping_items").delete().eq("id", delId);
+            setSyncStatus(error ? "error" : "synced");
           }
         }
       };
 
-      // 購入済み折りたたみ
       document.getElementById("shopToggleCompletedBtn").onclick = () => {
         state.shopShowCompleted = !state.shopShowCompleted;
         renderShoppingList();
       };
 
-      // 編集モーダル保存
       document.getElementById("saveShopEditBtn").onclick = async () => {
         const id = document.getElementById("editShopId").value;
         const item = state.shoppingItems.find(i => i.id === id);
@@ -1665,13 +1759,15 @@
           showToast("更新しました");
 
           if (sbClient) {
-            await sbClient.from("shopping_items").update({
+            setSyncStatus("syncing");
+            const { error } = await sbClient.from("shopping_items").update({
               title: item.title,
               price: item.price,
               url: item.url,
               memo: item.memo,
               priority: item.priority
             }).eq("id", id);
+            setSyncStatus(error ? "error" : "synced");
           }
         }
         document.getElementById("shopEditModal").classList.remove("open");
@@ -1687,9 +1783,14 @@
       setupShoppingUI();
 
       document.getElementById("refreshBtn").onclick = async () => {
-        showToast("更新中...");
         await fetchLatestFromCloud(true);
       };
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") {
+          fetchLatestFromCloud(false);
+        }
+      });
 
       const catGrid = document.getElementById("catSelector");
       const editCatSelect = document.getElementById("editTxCategory");
@@ -1762,10 +1863,10 @@
         state.keypadStr = "";
         document.getElementById("memoInput").value = "";
         renderInputSelection();
-        await syncExpenseUpsert(item);
         renderAll();
         switchTab("home");
         showToast("登録しました！");
+        await syncExpenseUpsert(item);
       };
 
       document.getElementById("txListContainer").onclick = async (e) => {
@@ -1775,9 +1876,9 @@
           const tx = state.expenses.find(x => x.id === thankId);
           if (tx) {
             tx.thanked = !tx.thanked;
-            await syncExpenseUpsert(tx);
             renderAll();
             if (tx.thanked) showToast("💖 ありがとうを送りました！");
+            await syncExpenseUpsert(tx);
           }
         }
         if (editId) {
@@ -1801,19 +1902,19 @@
           tx.category = document.getElementById("editTxCategory").value;
           tx.amount = parseInt(document.getElementById("editTxAmount").value || "0", 10);
           tx.title = document.getElementById("editTxTitle").value.trim() || tx.category;
-          await syncExpenseUpsert(tx);
           renderAll();
           showToast("履歴を更新しました");
+          await syncExpenseUpsert(tx);
         }
         document.getElementById("editModal").classList.remove("open");
       };
       document.getElementById("deleteTxBtn").onclick = async () => {
         const id = document.getElementById("editTxId").value;
         state.expenses = state.expenses.filter(x => x.id !== id);
-        await syncExpenseDelete(id);
         renderAll();
         document.getElementById("editModal").classList.remove("open");
         showToast("削除しました");
+        await syncExpenseDelete(id);
       };
       document.getElementById("closeEditModalBtn").onclick = () => document.getElementById("editModal").classList.remove("open");
 
@@ -1825,24 +1926,24 @@
       document.getElementById("saveRentBtn").onclick = async () => {
         const meta = ensureMonthMeta(state.currentMonth);
         meta.rent_amount = parseInt(document.getElementById("rentAmountInput").value || "0", 10);
-        await syncMonthMetaUpsert(meta);
         renderAll();
         document.getElementById("rentModal").classList.remove("open");
         showToast("家賃を更新しました");
+        await syncMonthMetaUpsert(meta);
       };
       document.getElementById("closeRentModalBtn").onclick = () => document.getElementById("rentModal").classList.remove("open");
 
       document.getElementById("thankRentBtn").onclick = async () => {
         const meta = ensureMonthMeta(state.currentMonth);
         meta.rent_thanked = !meta.rent_thanked;
-        await syncMonthMetaUpsert(meta);
         renderAll();
         if (meta.rent_thanked) showToast("💖 家賃のありがとうを送りました！");
+        await syncMonthMetaUpsert(meta);
       };
 
       document.getElementById("mfSampleBtn").onclick = async () => {
         const samples = [
-          { title: "ツルヤ 軽井沢店", category: "スーパー", amount: 4820, date: `${state.currentMonth}-18` },
+          { title: "ツルヤ 松本店", category: "スーパー", amount: 4820, date: `${state.currentMonth}-18` },
           { title: "中部電力ミライズ", category: "電気", amount: 7450, date: `${state.currentMonth}-19` },
           { title: "ニトリ 収納グッズ", category: "日用品", amount: 3190, date: `${state.currentMonth}-20` }
         ];
@@ -1931,9 +2032,9 @@
       document.getElementById("toggleSettleBtn").onclick = async () => {
         const meta = ensureMonthMeta(state.currentMonth);
         meta.settled = !meta.settled;
-        await syncMonthMetaUpsert(meta);
         renderAll();
         showToast(meta.settled ? "✅ 今月の精算を完了にしました！" : "精算済みを解除しました");
+        await syncMonthMetaUpsert(meta);
       };
 
       document.getElementById("passModalBtn").onclick = () => {
