@@ -8,215 +8,57 @@
   <title>ふたりの家計簿｜しゅん ＆ ゆう</title>
   <style>
     :root {
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --sub: #64748b;
-      --border: #e2e8f0;
-      --shun: #2563eb;
-      --shun-bg: #eff6ff;
-      --yu: #e11d48;
-      --yu-bg: #fff1f2;
-      --ok: #10b981;
-      --ok-bg: #ecfdf5;
-      --warn: #f59e0b;
-      --warn-bg: #fffbeb;
+      --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --sub: #64748b; --border: #e2e8f0;
+      --shun: #2563eb; --shun-bg: #eff6ff; --yu: #e11d48; --yu-bg: #fff1f2;
+      --ok: #10b981; --ok-bg: #ecfdf5; --warn: #f59e0b; --warn-bg: #fffbeb;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      min-height: 100vh;
-    }
-    button, input, select { font-family: inherit; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; touch-action: manipulation; }
+    button, input, select { font-family: inherit; touch-action: manipulation; }
 
-    #lockScreen {
-      min-height: 100vh;
-      background: #0f172a;
-      color: #ffffff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 16px;
-      text-align: center;
-    }
+    #lockScreen { min-height: 100vh; background: #0f172a; color: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 16px; text-align: center; }
     .pin-dots { display: flex; gap: 16px; margin: 16px 0 8px; }
-    .pin-dot {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      border: 2px solid #93c5fd;
-      background: transparent;
-    }
+    .pin-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #93c5fd; background: transparent; }
     .pin-dot.filled { background: #3b82f6; border-color: #3b82f6; }
-    .pin-form {
-      display: flex;
-      gap: 8px;
-      margin: 8px 0 14px;
-      justify-content: center;
-    }
-    .pin-input-box {
-      width: 130px;
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid #475569;
-      background: #1e293b;
-      color: #ffffff;
-      font-size: 18px;
-      font-weight: 800;
-      text-align: center;
-      letter-spacing: 0.25em;
-    }
+    .pin-form { display: flex; gap: 8px; margin: 8px 0 14px; justify-content: center; }
+    .pin-input-box { width: 130px; padding: 10px; border-radius: 10px; border: 1px solid #475569; background: #1e293b; color: #ffffff; font-size: 18px; font-weight: 800; text-align: center; letter-spacing: 0.25em; }
     .pin-input-box::placeholder { font-size: 12px; letter-spacing: 0; color: #94a3b8; }
-    .pin-submit-btn {
-      padding: 10px 16px;
-      border-radius: 10px;
-      border: none;
-      background: #2563eb;
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .pin-pad {
-      display: grid;
-      grid-template-columns: repeat(3, 76px);
-      gap: 12px;
-      margin-top: 4px;
-    }
-    .pin-key {
-      width: 76px;
-      height: 76px;
-      border-radius: 50%;
-      border: 1px solid #334155;
-      background: #1e293b;
-      color: #ffffff;
-      font-size: 26px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .pin-submit-btn { padding: 10px 16px; border-radius: 10px; border: none; background: #2563eb; color: #ffffff; font-size: 14px; font-weight: 800; cursor: pointer; }
+    .pin-pad { display: grid; grid-template-columns: repeat(3, 76px); gap: 12px; margin-top: 4px; }
+    .pin-key { width: 76px; height: 76px; border-radius: 50%; border: 1px solid #334155; background: #1e293b; color: #ffffff; font-size: 26px; font-weight: 700; cursor: pointer; }
     .pin-key:active { background: #2563eb; }
     .pin-key.empty { visibility: hidden; }
     .pin-key.del-key { background: transparent; border: none; color: #94a3b8; font-size: 20px; }
 
-    #mainApp {
-      display: none;
-      max-width: 480px;
-      margin: 0 auto;
-      min-height: 100vh;
-      background: #f8fafc;
-      padding-bottom: 92px;
-    }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: #ffffff;
-      border-bottom: 1px solid var(--border);
-      padding: 8px 10px;
-    }
+    #mainApp { display: none; max-width: 480px; margin: 0 auto; min-height: 100vh; background: #f8fafc; padding-bottom: 92px; }
+    header { position: sticky; top: 0; z-index: 30; background: #ffffff; border-bottom: 1px solid var(--border); padding: 8px 10px; }
     .header-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
     .brand { font-size: 13px; font-weight: 800; white-space: nowrap; }
     .header-actions { display: flex; align-items: center; gap: 4px; }
-    .sync-badge {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 4px 7px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
+    .sync-badge { font-size: 10px; font-weight: 800; padding: 4px 7px; border-radius: 999px; white-space: nowrap; }
     .sync-badge.syncing { background: var(--warn-bg); color: #92400e; }
     .sync-badge.synced { background: var(--ok-bg); color: #065f46; }
     .sync-badge.error { background: #fee2e2; color: #b91c1c; }
-
-    .icon-btn {
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--text);
-      font-size: 10px;
-      font-weight: 700;
-      padding: 4px 7px;
-      border-radius: 999px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
+    .icon-btn { border: 1px solid var(--border); background: #ffffff; color: var(--text); font-size: 10px; font-weight: 700; padding: 4px 7px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
     .icon-btn.locked { border-color: #fecdd3; background: var(--yu-bg); color: var(--yu); }
     .user-toggle { display: flex; background: #e2e8f0; padding: 2px; border-radius: 999px; }
-    .user-toggle button {
-      border: none;
-      background: transparent;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 10px;
-      font-weight: 800;
-      color: var(--sub);
-      cursor: pointer;
-    }
+    .user-toggle button { border: none; background: transparent; padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; color: var(--sub); cursor: pointer; }
     .user-toggle button.active-shun { background: var(--shun); color: #ffffff; }
     .user-toggle button.active-yu { background: var(--yu); color: #ffffff; }
 
-    .error-banner {
-      display: none;
-      background: #fef2f2;
-      border-bottom: 1px solid #fecaca;
-      color: #991b1b;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 8px 12px;
-      word-break: break-all;
-    }
+    .error-banner { display: none; background: #fef2f2; border-bottom: 1px solid #fecaca; color: #991b1b; font-size: 11px; font-weight: 700; padding: 8px 12px; word-break: break-all; }
     .error-banner.show { display: block; }
 
-    .month-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #ffffff;
-      padding: 8px 14px;
-      border-bottom: 1px solid var(--border);
-    }
-    .month-nav-btn {
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    .month-bar { display: flex; justify-content: space-between; align-items: center; background: #ffffff; padding: 8px 14px; border-bottom: 1px solid var(--border); }
+    .month-nav-btn { border: 1px solid var(--border); background: #f8fafc; width: 34px; height: 34px; border-radius: 8px; font-weight: 800; cursor: pointer; }
     .month-label { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-    .settled-pill {
-      font-size: 10px;
-      font-weight: 800;
-      background: var(--ok-bg);
-      color: #065f46;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
+    .settled-pill { font-size: 10px; font-weight: 800; background: var(--ok-bg); color: #065f46; padding: 2px 8px; border-radius: 999px; }
 
     main { padding: 14px; }
     .view { display: none; }
     .view.active { display: block; }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 15px;
-      margin-bottom: 12px;
-    }
-    .card-title {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--sub);
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 15px; margin-bottom: 12px; }
+    .card-title { font-size: 12px; font-weight: 800; color: var(--sub); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
 
     .total-hero { text-align: center; padding: 6px 0 12px; }
     .total-hero .lbl { font-size: 12px; font-weight: 700; color: var(--sub); }
@@ -320,20 +162,7 @@
     .shop-completed-card { background: #f5f5f5; border: 1px solid #e5e5e5; border-radius: 12px; padding: 9px 12px; margin-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .shop-completed-check { width: 20px; height: 20px; border-radius: 50%; background: #262626; color: #ffffff; border: none; font-size: 11px; cursor: pointer; }
 
-    nav.bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 480px;
-      background: #ffffff;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 8px 2px 12px;
-      z-index: 50;
-    }
+    nav.bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #ffffff; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 2px 12px; z-index: 50; }
     .nav-btn { border: none; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 10px; font-weight: 800; color: var(--sub); cursor: pointer; }
     .nav-btn .n-ico { font-size: 19px; line-height: 1.1; }
     .nav-btn.active { color: var(--shun); }
@@ -348,28 +177,13 @@
     .danger-btn { background: #fee2e2; color: #b91c1c; border: none; border-radius: 10px; padding: 12px; font-weight: 800; cursor: pointer; }
     .cancel-btn { background: #f1f5f9; color: var(--text); border: none; border-radius: 10px; padding: 12px; font-weight: 800; cursor: pointer; }
 
-    .toast {
-      position: fixed;
-      top: 64px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0f172a;
-      color: #ffffff;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      z-index: 150;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s;
-      white-space: nowrap;
-    }
+    .toast { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #ffffff; padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 800; z-index: 150; opacity: 0; pointer-events: none; transition: opacity 0.2s; white-space: nowrap; }
     .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
 
+  <!-- ロック画面（完全に独立動作） -->
   <div id="lockScreen">
     <div style="font-size: 34px; margin-bottom: 6px;">🔒</div>
     <h2 style="font-size: 20px; font-weight: 900; margin-bottom: 4px;">ふたりの家計簿</h2>
@@ -401,6 +215,65 @@
     </div>
   </div>
 
+  <!-- ロック画面専用の独立スクリプト（他の処理に一切影響されない） -->
+  <script>
+    var PASS = "2310";
+    var pinStr = "";
+    function updateDots() {
+      var dots = document.querySelectorAll("#pinDots .pin-dot");
+      for (var i = 0; i < dots.length; i++) {
+        dots[i].className = i < pinStr.length ? "pin-dot filled" : "pin-dot";
+      }
+      var inp = document.getElementById("pinDirectInput");
+      if (inp && inp.value !== pinStr) inp.value = pinStr;
+    }
+    function openMainApp() {
+      document.getElementById("lockScreen").style.display = "none";
+      document.getElementById("mainApp").style.display = "block";
+      pinStr = "";
+      updateDots();
+    }
+    function lockMainApp() {
+      pinStr = "";
+      document.getElementById("unlockErr").textContent = "";
+      updateDots();
+      document.getElementById("mainApp").style.display = "none";
+      document.getElementById("lockScreen").style.display = "flex";
+    }
+    function verifyPin() {
+      if (pinStr === PASS) {
+        openMainApp();
+      } else {
+        document.getElementById("unlockErr").textContent = "パスコードが違います";
+        setTimeout(function() { pinStr = ""; updateDots(); }, 300);
+      }
+    }
+    function tapKey(n) {
+      if (pinStr.length >= 4) return;
+      pinStr += n;
+      document.getElementById("unlockErr").textContent = "";
+      updateDots();
+      if (pinStr.length === 4) setTimeout(verifyPin, 80);
+    }
+    function tapDel() {
+      pinStr = pinStr.slice(0, -1);
+      document.getElementById("unlockErr").textContent = "";
+      updateDots();
+    }
+    function onDirectInput(v) {
+      pinStr = String(v || "").replace(/[^0-9]/g, "").slice(0, 4);
+      document.getElementById("unlockErr").textContent = "";
+      updateDots();
+      if (pinStr.length === 4) setTimeout(verifyPin, 80);
+    }
+    function submitFormPin() {
+      var v = document.getElementById("pinDirectInput").value;
+      pinStr = String(v || "").replace(/[^0-9]/g, "").slice(0, 4);
+      verifyPin();
+    }
+  </script>
+
+  <!-- メイン画面 -->
   <div id="mainApp">
     <div id="toast" class="toast"></div>
 
@@ -515,18 +388,9 @@
 
       <section id="view-shopping" class="view">
         <div class="shop-tabs">
-          <button type="button" class="shop-tab-btn active" data-shopcat="daily">
-            <span>日用品・食材</span>
-            <span class="shop-count-pill" id="shopCount-daily">0</span>
-          </button>
-          <button type="button" class="shop-tab-btn" data-shopcat="appliance">
-            <span>家電・家具</span>
-            <span class="shop-count-pill" id="shopCount-appliance">0</span>
-          </button>
-          <button type="button" class="shop-tab-btn" data-shopcat="wish">
-            <span>おねだり</span>
-            <span class="shop-count-pill" id="shopCount-wish">0</span>
-          </button>
+          <button type="button" class="shop-tab-btn active" data-shopcat="daily"><span>日用品・食材</span><span class="shop-count-pill" id="shopCount-daily">0</span></button>
+          <button type="button" class="shop-tab-btn" data-shopcat="appliance"><span>家電・家具</span><span class="shop-count-pill" id="shopCount-appliance">0</span></button>
+          <button type="button" class="shop-tab-btn" data-shopcat="wish"><span>おねだり</span><span class="shop-count-pill" id="shopCount-wish">0</span></button>
         </div>
 
         <form id="shopAddForm" class="shop-form-card">
@@ -572,13 +436,8 @@
         </div>
 
         <div class="card">
-          <div class="card-title">
-            <span>⚖️ 2人の負担割合</span>
-            <span id="ratioLabelText">しゅん 50% ： ゆう 50%</span>
-          </div>
-          <div class="slider-wrap">
-            <input type="range" id="ratioSlider" min="0" max="100" step="5" value="50" />
-          </div>
+          <div class="card-title"><span>⚖️ 2人の負担割合</span><span id="ratioLabelText">しゅん 50% ： ゆう 50%</span></div>
+          <div class="slider-wrap"><input type="range" id="ratioSlider" min="0" max="100" step="5" value="50" /></div>
           <div style="display:flex; gap:6px; justify-content:center; margin-bottom:14px;">
             <button type="button" class="mini-btn ratio-preset" data-val="50">50 : 50</button>
             <button type="button" class="mini-btn ratio-preset" data-val="60">60 : 40</button>
@@ -602,10 +461,7 @@
         <div class="modal-title">✏️ 履歴の編集・削除</div>
         <input type="hidden" id="editTxId" />
         <label class="field-lbl">支払った人</label>
-        <select id="editTxPayer" class="field-inp">
-          <option value="shun">👨 しゅん</option>
-          <option value="yu">👩 ゆう</option>
-        </select>
+        <select id="editTxPayer" class="field-inp"><option value="shun">👨 しゅん</option><option value="yu">👩 ゆう</option></select>
         <label class="field-lbl">カテゴリ</label>
         <select id="editTxCategory" class="field-inp"></select>
         <label class="field-lbl">金額（円）</label>
@@ -627,24 +483,14 @@
         <label class="field-lbl">商品名（必須）</label>
         <input type="text" id="editShopTitle" class="field-inp" />
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <div>
-            <label class="field-lbl">目安金額（円）</label>
-            <input type="number" id="editShopPrice" class="field-inp" />
-          </div>
-          <div>
-            <label class="field-lbl">参考URL</label>
-            <input type="url" id="editShopUrl" class="field-inp" />
-          </div>
+          <div><label class="field-lbl">目安金額（円）</label><input type="number" id="editShopPrice" class="field-inp" /></div>
+          <div><label class="field-lbl">参考URL</label><input type="url" id="editShopUrl" class="field-inp" /></div>
         </div>
         <label class="field-lbl">一言メモ</label>
         <input type="text" id="editShopMemo" class="field-inp" />
         <div id="editShopPriorityWrap" style="display:none;">
           <label class="field-lbl">本気度（1〜3）</label>
-          <select id="editShopPriority" class="field-inp">
-            <option value="1">★（気になる）</option>
-            <option value="2">★★（欲しい）</option>
-            <option value="3">★★★（絶対欲しい！）</option>
-          </select>
+          <select id="editShopPriority" class="field-inp"><option value="1">★</option><option value="2">★★</option><option value="3">★★★</option></select>
         </div>
         <div class="modal-btns">
           <button type="button" id="closeShopEditBtn" class="cancel-btn">キャンセル</button>
@@ -668,105 +514,21 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    var PASS = "2310";
-    var pinStr = "";
-
-    function updateDots() {
-      var dots = document.querySelectorAll("#pinDots .pin-dot");
-      for (var i = 0; i < dots.length; i++) {
-        dots[i].className = i < pinStr.length ? "pin-dot filled" : "pin-dot";
-      }
-      var inp = document.getElementById("pinDirectInput");
-      if (inp && inp.value !== pinStr) inp.value = pinStr;
-    }
-
-    function openMainApp() {
-      document.getElementById("lockScreen").style.display = "none";
-      document.getElementById("mainApp").style.display = "block";
-      pinStr = "";
-      updateDots();
-    }
-
-    function lockMainApp() {
-      pinStr = "";
-      document.getElementById("unlockErr").textContent = "";
-      updateDots();
-      document.getElementById("mainApp").style.display = "none";
-      document.getElementById("lockScreen").style.display = "flex";
-    }
-
-    function verifyPin() {
-      if (pinStr === PASS) {
-        openMainApp();
-      } else {
-        document.getElementById("unlockErr").textContent = "パスコードが違います";
-        setTimeout(function() {
-          pinStr = "";
-          updateDots();
-        }, 300);
-      }
-    }
-
-    function tapKey(n) {
-      if (pinStr.length >= 4) return;
-      pinStr += n;
-      document.getElementById("unlockErr").textContent = "";
-      updateDots();
-      if (pinStr.length === 4) setTimeout(verifyPin, 80);
-    }
-
-    function tapDel() {
-      pinStr = pinStr.slice(0, -1);
-      document.getElementById("unlockErr").textContent = "";
-      updateDots();
-    }
-
-    function onDirectInput(v) {
-      pinStr = String(v || "").replace(/[^0-9]/g, "").slice(0, 4);
-      document.getElementById("unlockErr").textContent = "";
-      updateDots();
-      if (pinStr.length === 4) setTimeout(verifyPin, 80);
-    }
-
-    function submitFormPin() {
-      var v = document.getElementById("pinDirectInput").value;
-      pinStr = String(v || "").replace(/[^0-9]/g, "").slice(0, 4);
-      verifyPin();
-    }
-
     var SUPABASE_URL = "https://plzmegdaifmlnhiscnle.supabase.co";
     var SUPABASE_KEY = "sb_publishable_vU6wDJxHbk3jE0uD24GxUA_qgaX5IfL";
     var sb = null;
 
     var CATS = [
-      { id: "スーパー", icon: "🛒" },
-      { id: "外食", icon: "🍽️" },
-      { id: "日用品", icon: "🧻" },
-      { id: "電気", icon: "⚡" },
-      { id: "ガス", icon: "🔥" },
-      { id: "水道", icon: "💧" },
-      { id: "通信・ネット", icon: "📶" },
-      { id: "その他", icon: "📦" }
+      { id: "スーパー", icon: "🛒" }, { id: "外食", icon: "🍽️" }, { id: "日用品", icon: "🧻" }, { id: "電気", icon: "⚡" },
+      { id: "ガス", icon: "🔥" }, { id: "水道", icon: "💧" }, { id: "通信・ネット", icon: "📶" }, { id: "その他", icon: "📦" }
     ];
-
     var SHOP_LABELS = { daily: "日用品・食材", appliance: "家電・家具", wish: "おねだり" };
-
     var nowObj = new Date();
     var initMonth = nowObj.getFullYear() + "-" + String(nowObj.getMonth() + 1).padStart(2, "0");
 
     var state = {
-      role: "shun",
-      currentMonth: initMonth,
-      shunRatio: 50,
-      keypadStr: "",
-      selectedCat: "スーパー",
-      expenses: [],
-      monthMeta: {},
-      shoppingItems: [],
-      shopTab: "daily",
-      shopDetailOpen: false,
-      shopPriority: 2,
-      shopShowCompleted: false
+      role: "shun", currentMonth: initMonth, shunRatio: 50, keypadStr: "", selectedCat: "スーパー",
+      expenses: [], monthMeta: {}, shoppingItems: [], shopTab: "daily", shopDetailOpen: false, shopPriority: 2, shopShowCompleted: false
     };
 
     function setSync(status, msg) {
@@ -774,57 +536,36 @@
       var banner = document.getElementById("syncErrorBanner");
       badge.className = "sync-badge " + status;
       badge.textContent = status === "syncing" ? "⏳ 同期中" : (status === "synced" ? "✅ 同期済" : "⚠️ 未同期");
-      if (status === "error" && msg) {
-        banner.textContent = "⚠️ 同期エラー: " + msg;
-        banner.classList.add("show");
-      } else {
-        banner.textContent = "";
-        banner.classList.remove("show");
-      }
+      if (status === "error" && msg) { banner.textContent = "⚠️ 同期エラー: " + msg; banner.classList.add("show"); }
+      else { banner.textContent = ""; banner.classList.remove("show"); }
     }
-
     function toast(msg) {
       var el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
+      el.textContent = msg; el.classList.add("show");
       setTimeout(function() { el.classList.remove("show"); }, 2400);
     }
-
     function esc(s) {
       if (!s) return "";
       return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
-
     function catIcon(c) {
       for (var i = 0; i < CATS.length; i++) if (CATS[i].id === c) return CATS[i].icon;
       return "📦";
     }
-
     function getMeta(m) {
       if (!state.monthMeta[m]) state.monthMeta[m] = { month: m, rent_amount: 0, rent_thanked: false, settled: false };
       return state.monthMeta[m];
     }
-
     function saveLocal() {
-      try {
-        localStorage.setItem("futari_app_v7", JSON.stringify({
-          expenses: state.expenses,
-          monthMeta: state.monthMeta,
-          shunRatio: state.shunRatio,
-          shoppingItems: state.shoppingItems
-        }));
-      } catch (e) {}
+      try { localStorage.setItem("futari_app_v8", JSON.stringify({ expenses: state.expenses, monthMeta: state.monthMeta, shunRatio: state.shunRatio, shoppingItems: state.shoppingItems })); } catch (e) {}
     }
-
     function loadLocal() {
       try {
-        var raw = localStorage.getItem("futari_app_v7");
+        var raw = localStorage.getItem("futari_app_v8");
         if (raw) {
           var d = JSON.parse(raw);
-          state.expenses = d.expenses || [];
-          state.monthMeta = d.monthMeta || {};
-          state.shunRatio = d.shunRatio != null ? d.shunRatio : 50;
-          state.shoppingItems = d.shoppingItems || [];
+          state.expenses = d.expenses || []; state.monthMeta = d.monthMeta || {};
+          state.shunRatio = d.shunRatio != null ? d.shunRatio : 50; state.shoppingItems = d.shoppingItems || [];
         }
       } catch (e) {}
       getMeta(state.currentMonth);
@@ -837,51 +578,26 @@
         var r1 = await sb.from("kakeibo_expenses").select("*");
         var r2 = await sb.from("kakeibo_months").select("*");
         var r3 = await sb.from("shopping_items").select("*").order("created_at", { ascending: false });
-
         var errs = [];
-        if (r1.error) errs.push("支出(" + r1.error.message + ")");
-        else state.expenses = r1.data || [];
-
+        if (r1.error) errs.push("支出(" + r1.error.message + ")"); else state.expenses = r1.data || [];
         if (r2.error) errs.push("月設定(" + r2.error.message + ")");
-        else {
-          state.monthMeta = {};
-          (r2.data || []).forEach(function(row) { state.monthMeta[row.month] = row; });
-          getMeta(state.currentMonth);
-        }
-
-        if (r3.error) errs.push("買い物(" + r3.error.message + ")");
-        else state.shoppingItems = r3.data || [];
-
-        saveLocal();
-        renderAll();
-        renderShop();
-
-        if (errs.length > 0) {
-          setSync("error", errs.join(" / "));
-          if (notify) toast("⚠️ 同期エラーがあります");
-        } else {
-          setSync("synced");
-          if (notify) toast("☁️ 同期済になりました");
-        }
-      } catch (e) {
-        setSync("error", e.message || "通信失敗");
-      }
+        else { state.monthMeta = {}; (r2.data || []).forEach(function(row) { state.monthMeta[row.month] = row; }); getMeta(state.currentMonth); }
+        if (r3.error) errs.push("買い物(" + r3.error.message + ")"); else state.shoppingItems = r3.data || [];
+        saveLocal(); renderAll(); renderShop();
+        if (errs.length > 0) { setSync("error", errs.join(" / ")); if (notify) toast("⚠️ 同期エラーがあります"); }
+        else { setSync("synced"); if (notify) toast("☁️ 同期済になりました"); }
+      } catch (e) { setSync("error", e.message || "通信失敗"); }
     }
 
     function switchTab(t) {
       document.querySelectorAll(".view").forEach(function(v) { v.classList.remove("active"); });
       document.getElementById("view-" + t).classList.add("active");
-      document.querySelectorAll(".nav-btn").forEach(function(b) {
-        b.classList.toggle("active", b.getAttribute("data-tab") === t);
-      });
+      document.querySelectorAll(".nav-btn").forEach(function(b) { b.classList.toggle("active", b.getAttribute("data-tab") === t); });
       document.getElementById("monthBar").style.display = t === "shopping" ? "none" : "flex";
     }
-
     function renderInput() {
       document.getElementById("selectedCatLabel").textContent = "カテゴリ：" + catIcon(state.selectedCat) + " " + state.selectedCat;
-      document.querySelectorAll(".cat-btn").forEach(function(b) {
-        b.classList.toggle("selected", b.getAttribute("data-cat") === state.selectedCat);
-      });
+      document.querySelectorAll(".cat-btn").forEach(function(b) { b.classList.toggle("selected", b.getAttribute("data-cat") === state.selectedCat); });
       var v = parseInt(state.keypadStr || "0", 10);
       document.getElementById("keypadDisplay").textContent = "¥" + v.toLocaleString();
     }
@@ -892,7 +608,6 @@
       var parts = m.split("-");
       document.getElementById("currentMonthLabel").textContent = parts[0] + "年" + parseInt(parts[1], 10) + "月";
       document.getElementById("settledBadge").style.display = meta.settled ? "inline-block" : "none";
-
       document.getElementById("roleShunBtn").className = state.role === "shun" ? "active-shun" : "";
       document.getElementById("roleYuBtn").className = state.role === "yu" ? "active-yu" : "";
       document.getElementById("inputWhoLabel").textContent = state.role === "shun" ? "👨 しゅん の支払いとして登録" : "👩 ゆう の支払いとして登録";
@@ -900,13 +615,8 @@
       document.getElementById("submitExpenseBtn").className = state.role === "yu" ? "primary-btn yu-mode" : "primary-btn";
 
       var list = state.expenses.filter(function(e) { return e.month === m; });
-      var shunSum = 0;
-      var yuSum = Number(meta.rent_amount) || 0;
-      list.forEach(function(t) {
-        if (t.payer === "shun") shunSum += Number(t.amount);
-        else yuSum += Number(t.amount);
-      });
-
+      var shunSum = 0; var yuSum = Number(meta.rent_amount) || 0;
+      list.forEach(function(t) { if (t.payer === "shun") shunSum += Number(t.amount); else yuSum += Number(t.amount); });
       var total = shunSum + yuSum;
       var sPct = total > 0 ? Math.round((shunSum / total) * 100) : 50;
       var yPct = 100 - sPct;
@@ -914,10 +624,8 @@
       document.getElementById("totalAmountText").textContent = "¥" + total.toLocaleString();
       document.getElementById("amtShunText").textContent = "¥" + shunSum.toLocaleString();
       document.getElementById("amtYuText").textContent = "¥" + yuSum.toLocaleString();
-      document.getElementById("pctShun").textContent = sPct;
-      document.getElementById("pctYu").textContent = yPct;
-      document.getElementById("barShun").style.width = sPct + "%";
-      document.getElementById("barYu").style.width = yPct + "%";
+      document.getElementById("pctShun").textContent = sPct; document.getElementById("pctYu").textContent = yPct;
+      document.getElementById("barShun").style.width = sPct + "%"; document.getElementById("barYu").style.width = yPct + "%";
 
       document.getElementById("rentAmountText").textContent = "¥" + Number(meta.rent_amount).toLocaleString();
       var rBtn = document.getElementById("thankRentBtn");
@@ -931,12 +639,7 @@
         var div = document.createElement("div");
         div.className = found ? "util-chip done" : "util-chip missing";
         div.innerHTML = '<div class="u-name">' + catIcon(u) + ' ' + u + '代</div><div class="u-stat">' + (found ? '¥' + Number(found.amount).toLocaleString() : '⚠️ 未入力') + '</div>';
-        div.onclick = function() {
-          state.selectedCat = u;
-          switchTab("input");
-          renderInput();
-          toast(u + "代の入力画面を開きました");
-        };
+        div.onclick = function() { state.selectedCat = u; switchTab("input"); renderInput(); toast(u + "代の入力画面を開きました"); };
         uBox.appendChild(div);
       });
 
@@ -951,13 +654,7 @@
           row.className = "tx-item";
           var pBadge = tx.payer === "shun" ? '<span class="badge badge-shun">しゅん</span>' : '<span class="badge badge-yu">ゆう</span>';
           var mBadge = tx.source === "mf" ? '<span class="badge badge-mf">MF取込</span>' : '';
-          row.innerHTML =
-            '<div class="tx-left"><div class="tx-ico">' + catIcon(tx.category) + '</div>' +
-            '<div class="tx-info"><div class="tx-title">' + esc(tx.title || tx.category) + '</div>' +
-            '<div class="tx-meta">' + (tx.date || "").slice(5) + ' ' + pBadge + ' ' + mBadge + '</div></div></div>' +
-            '<div class="tx-right"><div class="tx-amt">¥' + Number(tx.amount).toLocaleString() + '</div>' +
-            '<div class="tx-actions"><button type="button" class="act-btn ' + (tx.thanked ? "thanked" : "") + '" data-thank="' + tx.id + '">💖</button>' +
-            '<button type="button" class="act-btn" data-edit="' + tx.id + '">✏️ 編集</button></div></div>';
+          row.innerHTML = '<div class="tx-left"><div class="tx-ico">' + catIcon(tx.category) + '</div><div class="tx-info"><div class="tx-title">' + esc(tx.title || tx.category) + '</div><div class="tx-meta">' + (tx.date || "").slice(5) + ' ' + pBadge + ' ' + mBadge + '</div></div></div><div class="tx-right"><div class="tx-amt">¥' + Number(tx.amount).toLocaleString() + '</div><div class="tx-actions"><button type="button" class="act-btn ' + (tx.thanked ? "thanked" : "") + '" data-thank="' + tx.id + '">💖</button><button type="button" class="act-btn" data-edit="' + tx.id + '">✏️ 編集</button></div></div>';
           txBox.appendChild(row);
         });
       }
@@ -966,16 +663,9 @@
       var diff = shunSum - targetShun;
       document.getElementById("ratioLabelText").textContent = "しゅん " + state.shunRatio + "% ： ゆう " + (100 - state.shunRatio) + "%";
       document.getElementById("ratioSlider").value = state.shunRatio;
-      if (diff > 0) {
-        document.getElementById("settleDirectionText").textContent = "👩 ゆう → 👨 しゅん へ支払い";
-        document.getElementById("settleAmountText").textContent = "¥" + diff.toLocaleString();
-      } else if (diff < 0) {
-        document.getElementById("settleDirectionText").textContent = "👨 しゅん → 👩 ゆう へ支払い";
-        document.getElementById("settleAmountText").textContent = "¥" + Math.abs(diff).toLocaleString();
-      } else {
-        document.getElementById("settleDirectionText").textContent = "差額なし（精算不要）";
-        document.getElementById("settleAmountText").textContent = "¥0";
-      }
+      if (diff > 0) { document.getElementById("settleDirectionText").textContent = "👩 ゆう → 👨 しゅん へ支払い"; document.getElementById("settleAmountText").textContent = "¥" + diff.toLocaleString(); }
+      else if (diff < 0) { document.getElementById("settleDirectionText").textContent = "👨 しゅん → 👩 ゆう へ支払い"; document.getElementById("settleAmountText").textContent = "¥" + Math.abs(diff).toLocaleString(); }
+      else { document.getElementById("settleDirectionText").textContent = "差額なし（精算不要）"; document.getElementById("settleAmountText").textContent = "¥0"; }
 
       var sBtn = document.getElementById("toggleSettleBtn");
       sBtn.textContent = meta.settled ? "↩️ 精算済み状態を解除する" : "✅ この月の精算を完了にする";
@@ -987,9 +677,7 @@
         var cnt = state.shoppingItems.filter(function(i) { return i.category === c && !i.is_completed; }).length;
         document.getElementById("shopCount-" + c).textContent = cnt;
       });
-      document.querySelectorAll(".shop-tab-btn").forEach(function(b) {
-        b.classList.toggle("active", b.getAttribute("data-shopcat") === state.shopTab);
-      });
+      document.querySelectorAll(".shop-tab-btn").forEach(function(b) { b.classList.toggle("active", b.getAttribute("data-shopcat") === state.shopTab); });
       document.getElementById("shopTitleInp").placeholder = SHOP_LABELS[state.shopTab] + "を追加...";
       document.getElementById("shopPriorityBox").style.display = state.shopTab === "wish" ? "flex" : "none";
 
@@ -998,4 +686,258 @@
       var compItems = tabItems.filter(function(i) { return i.is_completed; });
 
       document.getElementById("shopActiveHeader").textContent = "リスト一覧（" + activeItems.length + "件）";
-      var aList = document.getElementBy
+      var aList = document.getElementById("shopActiveList");
+      aList.innerHTML = "";
+      if (activeItems.length === 0) {
+        aList.innerHTML = '<div style="text-align:center; padding:24px; background:#fff; border:1px solid #e5e5e5; border-radius:14px; font-size:12px; color:#a3a3a3;">登録されているアイテムはありません</div>';
+      } else {
+        activeItems.forEach(function(item) {
+          var card = document.createElement("div");
+          card.className = "shop-item-card";
+          var memoH = item.memo ? '<div class="shop-item-memo">' + esc(item.memo) + '</div>' : '';
+          var starH = item.category === "wish" ? '<span class="shop-meta-tag">' + "★".repeat(item.priority || 2) + '</span>' : '';
+          var priceH = item.price ? '<span class="shop-meta-tag">¥' + Number(item.price).toLocaleString() + '</span>' : '';
+          var urlH = item.url ? '<a href="' + esc(item.url) + '" target="_blank" class="shop-meta-link">商品ページ ↗</a>' : '';
+          card.innerHTML = '<button type="button" class="shop-check-btn" data-scheck="' + item.id + '">✓</button><div class="shop-item-body"><div class="shop-item-top"><div class="shop-item-title">' + esc(item.title) + '</div><div class="shop-item-actions"><button type="button" class="shop-mini-icon" data-sedit="' + item.id + '">編集</button><button type="button" class="shop-mini-icon" data-sdel="' + item.id + '">削除</button></div></div>' + memoH + '<div class="shop-item-meta"><span class="shop-meta-user">登録者：' + esc(item.added_by) + '</span>' + starH + priceH + urlH + '</div></div>';
+          aList.appendChild(card);
+        });
+      }
+
+      var cSec = document.getElementById("shopCompletedSection");
+      var cBtn = document.getElementById("shopToggleCompletedBtn");
+      var cList = document.getElementById("shopCompletedList");
+      if (compItems.length > 0) {
+        cSec.style.display = "block";
+        cBtn.textContent = (state.shopShowCompleted ? "▼" : "▶") + " 購入済み（" + compItems.length + "件）";
+        cList.style.display = state.shopShowCompleted ? "block" : "none";
+        cList.innerHTML = "";
+        compItems.forEach(function(item) {
+          var row = document.createElement("div");
+          row.className = "shop-completed-card";
+          row.innerHTML = '<div style="display:flex; align-items:center; gap:8px; min-width:0;"><button type="button" class="shop-completed-check" data-scheck="' + item.id + '">✓</button><span style="font-size:12px; color:#737373; text-decoration:line-through; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + esc(item.title) + '</span></div><button type="button" class="shop-mini-icon" data-sdel="' + item.id + '">削除</button>';
+          cList.appendChild(row);
+        });
+      } else { cSec.style.display = "none"; }
+    }
+
+    function initApp() {
+      loadLocal();
+      document.getElementById("refreshBtn").onclick = function() { cloudSync(true); };
+      document.getElementById("lockNowBtn").onclick = lockMainApp;
+
+      var catGrid = document.getElementById("catSelector");
+      var editCatSel = document.getElementById("editTxCategory");
+      CATS.forEach(function(c) {
+        var b = document.createElement("button"); b.type = "button";
+        b.className = "cat-btn" + (c.id === state.selectedCat ? " selected" : "");
+        b.setAttribute("data-cat", c.id); b.innerHTML = '<span class="c-ico">' + c.icon + '</span>' + c.id;
+        b.onclick = function() { state.selectedCat = c.id; renderInput(); };
+        catGrid.appendChild(b);
+        var opt = document.createElement("option"); opt.value = c.id; opt.textContent = c.icon + " " + c.id; editCatSel.appendChild(opt);
+      });
+
+      var pad = document.getElementById("numpadGrid");
+      ["7", "8", "9", "4", "5", "6", "1", "2", "3", "00", "0", "⌫"].forEach(function(k) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "num-btn"; b.textContent = k;
+        b.onclick = function() {
+          if (k === "⌫") state.keypadStr = state.keypadStr.slice(0, -1);
+          else if (state.keypadStr.length < 7) state.keypadStr += k;
+          renderInput();
+        };
+        pad.appendChild(b);
+      });
+
+      document.querySelectorAll(".nav-btn").forEach(function(b) { b.onclick = function() { switchTab(b.getAttribute("data-tab")); }; });
+      document.getElementById("roleShunBtn").onclick = function() { state.role = "shun"; renderAll(); };
+      document.getElementById("roleYuBtn").onclick = function() { state.role = "yu"; renderAll(); };
+
+      document.getElementById("prevMonthBtn").onclick = function() {
+        var p = state.currentMonth.split("-").map(Number); var d = new Date(p[0], p[1] - 2, 1);
+        state.currentMonth = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); renderAll();
+      };
+      document.getElementById("nextMonthBtn").onclick = function() {
+        var p = state.currentMonth.split("-").map(Number); var d = new Date(p[0], p[1], 1);
+        state.currentMonth = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); renderAll();
+      };
+
+      document.getElementById("submitExpenseBtn").onclick = async function() {
+        var amt = parseInt(state.keypadStr || "0", 10);
+        if (amt <= 0) { toast("金額を入力してね！"); return; }
+        var memo = document.getElementById("memoInput").value.trim();
+        var item = { id: "tx-" + Date.now(), month: state.currentMonth, date: state.currentMonth + "-" + String(new Date().getDate()).padStart(2, "0"), category: state.selectedCat, title: memo || state.selectedCat, amount: amt, payer: state.role, source: "manual", thanked: false };
+        state.expenses.push(item); state.keypadStr = ""; document.getElementById("memoInput").value = "";
+        renderInput(); saveLocal(); renderAll(); switchTab("home"); toast("登録しました！");
+        if (sb) { setSync("syncing"); var res = await sb.from("kakeibo_expenses").upsert(item); setSync(res.error ? "error" : "synced", res.error ? res.error.message : ""); }
+      };
+
+      document.getElementById("txListContainer").onclick = async function(e) {
+        var tid = e.target.getAttribute("data-thank"); var eid = e.target.getAttribute("data-edit");
+        if (tid) {
+          var tx = state.expenses.find(function(x) { return x.id === tid; });
+          if (tx) {
+            tx.thanked = !tx.thanked; saveLocal(); renderAll(); if (tx.thanked) toast("💖 ありがとうを送りました！");
+            if (sb) { setSync("syncing"); var res = await sb.from("kakeibo_expenses").upsert(tx); setSync(res.error ? "error" : "synced", res.error ? res.error.message : ""); }
+          }
+        }
+        if (eid) {
+          var tx2 = state.expenses.find(function(x) { return x.id === eid; });
+          if (tx2) {
+            document.getElementById("editTxId").value = tx2.id; document.getElementById("editTxPayer").value = tx2.payer;
+            document.getElementById("editTxCategory").value = tx2.category; document.getElementById("editTxAmount").value = tx2.amount;
+            document.getElementById("editTxTitle").value = tx2.title; document.getElementById("editModal").classList.add("open");
+          }
+        }
+      };
+
+      document.getElementById("saveEditTxBtn").onclick = async function() {
+        var id = document.getElementById("editTxId").value;
+        var tx = state.expenses.find(function(x) { return x.id === id; });
+        if (tx) {
+          tx.payer = document.getElementById("editTxPayer").value; tx.category = document.getElementById("editTxCategory").value;
+          tx.amount = parseInt(document.getElementById("editTxAmount").value || "0", 10); tx.title = document.getElementById("editTxTitle").value.trim() || tx.category;
+          saveLocal(); renderAll(); toast("更新しました");
+          if (sb) { setSync("syncing"); var res = await sb.from("kakeibo_expenses").upsert(tx); setSync(res.error ? "error" : "synced", res.error ? res.error.message : ""); }
+        }
+        document.getElementById("editModal").classList.remove("open");
+      };
+      document.getElementById("deleteTxBtn").onclick = async function() {
+        var id = document.getElementById("editTxId").value;
+        state.expenses = state.expenses.filter(function(x) { return x.id !== id; });
+        saveLocal(); renderAll(); document.getElementById("editModal").classList.remove("open"); toast("削除しました");
+        if (sb) { setSync("syncing"); var res = await sb.from("kakeibo_expenses").delete().eq("id", id); setSync(res.error ? "error" : "synced", res.error ? res.error.message : ""); }
+      };
+      document.getElementById("closeEditModalBtn").onclick = function() { document.getElementById("editModal").classList.remove("open"); };
+
+      document.getElementById("editRentBtn").onclick = function() { document.getElementById("rentAmountInput").value = getMeta(state.currentMonth).rent_amount; document.getElementById("rentModal").classList.add("open"); };
+      document.getElementById("saveRentBtn").onclick = async function() {
+        var meta = getMeta(state.currentMonth); meta.rent_amount = parseInt(document.getElementById("rentAmountInput").value || "0", 10);
+        saveLocal(); renderAll(); document.getElementById("rentModal").classList.remove("open"); toast("家賃を更新しました");
+        if (sb) { setSync("syncing"); var res = await sb.from("kakeibo_months").upsert(meta); setSync(res.error ? "error" : "synced", res.error ? res.error.message : ""); }
+      };
+      document.getElementById("closeRentModalBtn").onclick = function() { document.getElementById("rentModal").classList.remove("open"); };
+
+      document.getElementById("thankRentBtn").onclick = async function() {
+        var meta = getMeta(state.currentMonth); meta.rent_thanked = !meta.rent_thanked; saveLocal(); renderAll();
+        if (meta.rent_thanked) toast("💖 家賃のありがとうを送りました！");
+        if (sb) { setSync("syncing"); var res = await sb.from("kakeibo_months").upsert(meta); setSync(res.error ? "error" : "synced", res.error ? res.error.message : ""); }
+      };
+
+      document.getElementById("mfSampleBtn").onclick = async function() {
+        var samples = [{ title: "ツルヤ 松本店", category: "スーパー", amount: 4820, date: state.currentMonth + "-18" }, { title: "中部電力ミライズ", category: "電気", amount: 7450, date: state.currentMonth + "-19" }];
+        var added = 0;
+        for (var i = 0; i < samples.length; i++) {
+          var s = samples[i];
+          if (!state.expenses.some(function(e) { return e.month === state.currentMonth && e.title === s.title && e.amount === s.amount; })) {
+            var item = { id: "mf-" + Date.now() + "-" + i, month: state.currentMonth, date: s.date, category: s.category, title: s.title, amount: s.amount, payer: "shun", source: "mf", thanked: false };
+            state.expenses.push(item); if (sb) await sb.from("kakeibo_expenses").upsert(item); added++;
+          }
+        }
+        saveLocal(); renderAll(); switchTab("home"); toast(added > 0 ? "MF明細を" + added + "件取り込みました！" : "重複データはスキップしました");
+      };
+
+      document.getElementById("mfFileInput").onchange = function(e) {
+        var file = e.target.files[0]; if (!file) return;
+        var reader = new FileReader();
+        reader.onload = async function(ev) {
+          var lines = ev.target.result.split(/\r?\n/); var added = 0; var allowed = ["食費", "日用品", "水道・光熱費", "通信費"];
+          for (var i = 1; i < lines.length; i++) {
+            var cols = lines[i].split(",").map(function(c) { return c.replace(/^"|"$/g, ""); });
+            if (cols.length < 6) continue;
+            var dStr = (cols[1] || "").replace(/\//g, "-") || (state.currentMonth + "-01"); var title = cols[2] || "MF明細";
+            var amt = Math.abs(parseInt(cols[3] || "0", 10)); var big = cols[5] || "";
+            if (amt > 0 && allowed.some(function(a) { return big.indexOf(a) >= 0; })) {
+              var mCat = big.indexOf("食費") >= 0 ? "スーパー" : (big.indexOf("日用品") >= 0 ? "日用品" : (big.indexOf("光熱") >= 0 ? "電気" : "通信・ネット"));
+              var item = { id: "mf-" + Date.now() + "-" + i, month: dStr.slice(0, 7) || state.currentMonth, date: dStr, category: mCat, title: title, amount: amt, payer: "shun", source: "mf", thanked: false };
+              state.expenses.push(item); if (sb) await sb.from("kakeibo_expenses").upsert(item); added++;
+            }
+          }
+          saveLocal(); renderAll(); switchTab("home"); toast("MFの共通費を" + added + "件取り込みました！");
+        };
+        reader.readAsText(file, "Shift_JIS");
+      };
+
+      document.getElementById("ratioSlider").oninput = function(e) { state.shunRatio = parseInt(e.target.value, 10); saveLocal(); renderAll(); };
+      document.querySelectorAll(".ratio-preset").forEach(function(b) { b.onclick = function() { state.shunRatio = parseInt(b.getAttribute("data-val"), 10); saveLocal(); renderAll(); }; });
+      document.getElementById("toggleSettleBtn").onclick = async function() {
+        var meta = getMeta(state.currentMonth); meta.settled = !meta.settled; saveLocal(); renderAll();
+        toast(meta.settled ? "✅ 精算完了にしました！" : "精算済みを解除しました");
+        if (sb) { setSync("syncing"); var res = await sb.from("kakeibo_months").upsert(meta); setSync(res.error ? "error" : "synced", res.error ? res.error.message : ""); }
+      };
+
+      document.querySelectorAll(".shop-tab-btn").forEach(function(b) { b.onclick = function() { state.shopTab = b.getAttribute("data-shopcat"); renderShop(); }; });
+      document.getElementById("shopToggleDetailBtn").onclick = function() {
+        state.shopDetailOpen = !state.shopDetailOpen;
+        document.getElementById("shopDetailFields").classList.toggle("open", state.shopDetailOpen);
+        document.getElementById("shopToggleDetailBtn").textContent = state.shopDetailOpen ? "▲ 詳細を閉じる" : "▼ 詳細を追加（金額・URL・メモ）";
+      };
+      document.querySelectorAll(".shop-star-btn").forEach(function(b) {
+        b.onclick = function() {
+          state.shopPriority = parseInt(b.getAttribute("data-star"), 10);
+          document.querySelectorAll(".shop-star-btn").forEach(function(s) { s.classList.toggle("active", parseInt(s.getAttribute("data-star"), 10) <= state.shopPriority); });
+        };
+      });
+
+      document.getElementById("shopAddForm").onsubmit = async function(e) {
+        e.preventDefault();
+        var title = document.getElementById("shopTitleInp").value.trim();
+        if (!title) { toast("商品名を入力してね"); return; }
+        var pVal = document.getElementById("shopPriceInp").value; var uVal = document.getElementById("shopUrlInp").value.trim(); var mVal = document.getElementById("shopMemoInp").value.trim();
+        var tempId = "shop-" + Date.now();
+        var newItem = { id: tempId, title: title, category: state.shopTab, price: pVal ? parseInt(pVal, 10) : null, url: uVal || null, memo: mVal || null, priority: state.shopTab === "wish" ? state.shopPriority : 2, added_by: state.role === "shun" ? "しゅん" : "ゆう", is_completed: false, created_at: new Date().toISOString() };
+        state.shoppingItems.unshift(newItem); saveLocal(); renderShop();
+        document.getElementById("shopTitleInp").value = ""; document.getElementById("shopPriceInp").value = ""; document.getElementById("shopUrlInp").value = ""; document.getElementById("shopMemoInp").value = "";
+        state.shopDetailOpen = false; document.getElementById("shopDetailFields").classList.remove("open"); toast("追加しました！");
+        if (sb) {
+          setSync("syncing");
+          var payload = { title: newItem.title, category: newItem.category, price: newItem.price, url: newItem.url, memo: newItem.memo, priority: newItem.priority, added_by: newItem.added_by, is_completed: false };
+          var res = await sb.from("shopping_items").insert([payload]).select().single();
+          if (!res.error && res.data) { state.shoppingItems = state.shoppingItems.map(function(i) { return i.id === tempId ? res.data : i; }); saveLocal(); renderShop(); setSync("synced"); }
+          else if (res.error) setSync("error", "買い物(" + res.error.message + ")");
+        }
+      };
+
+      document.getElementById("view-shopping").onclick = async function(e) {
+        var cid = e.target.getAttribute("data-scheck"); var eid = e.target.getAttribute("data-sedit"); var did = e.target.getAttribute("data-sdel");
+        if (cid) {
+          var item = state.shoppingItems.find(function(i) { return String(i.id) === String(cid); });
+          if (item) { item.is_completed = !item.is_completed; saveLocal(); renderShop(); if (sb) await sb.from("shopping_items").update({ is_completed: item.is_completed }).eq("id", cid); }
+        }
+        if (eid) {
+          var item2 = state.shoppingItems.find(function(i) { return String(i.id) === String(eid); });
+          if (item2) {
+            document.getElementById("editShopId").value = item2.id; document.getElementById("editShopTitle").value = item2.title;
+            document.getElementById("editShopPrice").value = item2.price || ""; document.getElementById("editShopUrl").value = item2.url || "";
+            document.getElementById("editShopMemo").value = item2.memo || ""; document.getElementById("editShopPriorityWrap").style.display = item2.category === "wish" ? "block" : "none";
+            document.getElementById("editShopPriority").value = item2.priority || 2; document.getElementById("shopEditModal").classList.add("open");
+          }
+        }
+        if (did) {
+          state.shoppingItems = state.shoppingItems.filter(function(i) { return String(i.id) !== String(did); });
+          saveLocal(); renderShop(); toast("削除しました"); if (sb) await sb.from("shopping_items").delete().eq("id", did);
+        }
+      };
+
+      document.getElementById("shopToggleCompletedBtn").onclick = function() { state.shopShowCompleted = !state.shopShowCompleted; renderShop(); };
+      document.getElementById("saveShopEditBtn").onclick = async function() {
+        var id = document.getElementById("editShopId").value;
+        var item = state.shoppingItems.find(function(i) { return String(i.id) === String(id); });
+        if (item) {
+          var t = document.getElementById("editShopTitle").value.trim(); if (!t) return;
+          var pv = document.getElementById("editShopPrice").value;
+          item.title = t; item.price = pv ? parseInt(pv, 10) : null; item.url = document.getElementById("editShopUrl").value.trim() || null;
+          item.memo = document.getElementById("editShopMemo").value.trim() || null; item.priority = parseInt(document.getElementById("editShopPriority").value, 10) || 2;
+          saveLocal(); renderShop(); toast("更新しました");
+          if (sb) await sb.from("shopping_items").update({ title: item.title, price: item.price, url: item.url, memo: item.memo, priority: item.priority }).eq("id", id);
+        }
+        document.getElementById("shopEditModal").classList.remove("open");
+      };
+      document.getElementById("closeShopEditBtn").onclick = function() { document.getElementById("shopEditModal").classList.remove("open"); };
+
+      renderAll(); renderShop();
+      if (window.supabase) { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); cloudSync(false); }
+      else { setSync("error", "Supabase読込失敗"); }
+    }
+    initApp();
+  </script>
+</body>
+</html>
